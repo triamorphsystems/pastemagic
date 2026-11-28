@@ -28,18 +28,19 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-xs font-medium text-neutral-900 dark:text-neutral-100">
+            <h2 className="text-xs font-medium text-neutral-900 dark:text-neutral-100">
               Sanitization rules
-            </h3>
+            </h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
               Select elements to preserve. Preview updates live.
             </p>
           </div>
           <button
+            type="button"
             onClick={onReset}
             className="flex items-center gap-1.5 text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 cursor-pointer px-2 py-1 rounded-md hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition-colors"
           >
-            <RotateCcw className="w-3 h-3 stroke-[1.75]" />
+            <RotateCcw className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
             <span>Reset to default</span>
           </button>
         </div>
@@ -47,9 +48,9 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {/* Section 1: Emphasis */}
           <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h4 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
+            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
               Inline emphasis
-            </h4>
+            </h3>
             <div className="space-y-2">
               <ToggleItem
                 label="Keep bold"
@@ -92,9 +93,9 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
 
           {/* Section 2: Structure */}
           <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h4 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
+            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
               Structure and headings
-            </h4>
+            </h3>
             <div className="space-y-2">
               <ToggleItem
                 label="Keep headings (H1-H6)"
@@ -156,9 +157,9 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
 
           {/* Section 3: Lists & Tables */}
           <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h4 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
+            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
               Lists and tables
-            </h4>
+            </h3>
             <div className="space-y-2">
               <ToggleItem
                 label="Keep bullet lists"
@@ -214,9 +215,9 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
 
           {/* Section 4: Links */}
           <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h4 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
+            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
               Links and media
-            </h4>
+            </h3>
             <div className="space-y-2">
               <ToggleItem
                 label="Keep hyperlinks"
@@ -247,9 +248,9 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
 
           {/* Section 5: Styles & CSS */}
           <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h4 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
+            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
               Inline styles and fonts
-            </h4>
+            </h3>
             <div className="space-y-2">
               <ToggleItem
                 label="Strip all inline styles"
@@ -296,9 +297,9 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
 
           {/* Section 6: Cleanup */}
           <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h4 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
+            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
               Whitespace and cleanup
-            </h4>
+            </h3>
             <div className="space-y-2">
               <ToggleItem
                 label="Straighten smart quotes"
@@ -368,7 +369,11 @@ const ToggleItem: React.FC<ToggleItemProps> = ({
         </p>
       </div>
 
-      <div
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        aria-label={label}
         onClick={(e) => {
           e.preventDefault();
           onChange(!checked);
@@ -384,7 +389,7 @@ const ToggleItem: React.FC<ToggleItemProps> = ({
               : 'translate-x-0 bg-white dark:bg-neutral-400'
           }`}
         />
-      </div>
+      </button>
     </label>
   );
 };

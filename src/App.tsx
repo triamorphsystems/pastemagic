@@ -262,7 +262,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main Workspace */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-3.5">
+      <main aria-label="Clipboard sanitizer workspace" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-3.5">
         {/* Core essential checkboxes on top of the box */}
         <QuickOptionsBar
           options={filterOptions}
@@ -284,7 +284,7 @@ export const App: React.FC = () => {
         {/* Dual Pane Layout: Input on left, Clean Output on right */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch flex-1">
           {/* Left: Raw Input Dropzone */}
-          <div className="h-full">
+          <section aria-label="Raw clipboard input" className="h-full">
             <InputPane
               rawInput={rawInput}
               onInputChange={setRawInput}
@@ -292,16 +292,16 @@ export const App: React.FC = () => {
               onLoadSample={handleLoadSample}
               onShowToast={showToast}
             />
-          </div>
+          </section>
 
           {/* Right: Sanitized Live Output */}
-          <div className="h-full">
+          <section aria-label="Cleaned clipboard output" className="h-full">
             <OutputPane
               sanitized={sanitized}
               onShowToast={showToast}
               onOpenStats={() => setShowStatsModal(true)}
             />
-          </div>
+          </section>
         </div>
 
         {/* Quiet Quick Guide Bar */}
@@ -313,7 +313,7 @@ export const App: React.FC = () => {
               </kbd>
               <span>anywhere auto-pastes</span>
             </span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <span className="flex items-center gap-1.5 font-mono">
               <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-[10px] text-slate-700 dark:text-neutral-300">
                 Ctrl+C
@@ -322,10 +322,11 @@ export const App: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-3 text-slate-400 dark:text-neutral-500">
+          <div className="flex items-center gap-3 text-slate-500 dark:text-neutral-400">
             <span>100% Client-side · Private</span>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <button
+              type="button"
               onClick={() => setShowShortcutsModal(true)}
               className="hover:text-slate-800 dark:hover:text-neutral-200 underline cursor-pointer"
             >
@@ -333,7 +334,81 @@ export const App: React.FC = () => {
             </button>
           </div>
         </div>
+
+        {/* Concise Overview & Attribution */}
+        <section
+          aria-label="About PasteMagic"
+          className="pt-2 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-500 dark:text-neutral-400"
+        >
+          <div className="p-3.5 rounded-xl bg-white/70 dark:bg-[#16181d]/70 border border-slate-200/60 dark:border-neutral-800/60">
+            <h2 className="font-medium text-slate-800 dark:text-neutral-200 mb-1">
+              Keep structure, strip clutter
+            </h2>
+            <p className="leading-relaxed">
+              Preserve bold, italics, underline, lists, headings, tables, and links while removing custom fonts, colors, background highlights, and Word XML.
+            </p>
+          </div>
+          <div className="p-3.5 rounded-xl bg-white/70 dark:bg-[#16181d]/70 border border-slate-200/60 dark:border-neutral-800/60">
+            <h2 className="font-medium text-slate-800 dark:text-neutral-200 mb-1">
+              Clean links &amp; zero tracking
+            </h2>
+            <p className="leading-relaxed">
+              Automatically removes marketing parameters like <code className="font-mono text-[11px]">utm_*</code>, <code className="font-mono text-[11px]">fbclid</code>, and <code className="font-mono text-[11px]">gclid</code>, and normalizes smart quotes locally in your browser.
+            </p>
+          </div>
+          <div className="p-3.5 rounded-xl bg-white/70 dark:bg-[#16181d]/70 border border-slate-200/60 dark:border-neutral-800/60">
+            <h2 className="font-medium text-slate-800 dark:text-neutral-200 mb-1">
+              Ready for Docs, Word &amp; Notion
+            </h2>
+            <p className="leading-relaxed">
+              Copies multi-format rich text and plain text simultaneously, plus instant exports to GitHub-Flavored Markdown, clean semantic HTML, and plain text.
+            </p>
+          </div>
+        </section>
       </main>
+
+      {/* Footer with Owner Attribution */}
+      <footer className="border-t border-slate-200/80 dark:border-neutral-800/80 bg-white/60 dark:bg-[#111318]/60 py-4 px-4 sm:px-6 text-xs text-slate-500 dark:text-neutral-400">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <p>
+            Built by{' '}
+            <a
+              href="https://triamorphsystems.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-slate-800 dark:text-neutral-200 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2 transition-colors"
+            >
+              Tria Morph Systems
+            </a>
+          </p>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://triamorphsystems.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors"
+            >
+              triamorphsystems.com
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://github.com/triamorphsystems/pastemagic"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors"
+            >
+              GitHub
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="/llms.txt"
+              className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors font-mono text-[11px]"
+            >
+              llms.txt
+            </a>
+          </div>
+        </div>
+      </footer>
 
       {/* Modals & Trays */}
       {showStatsModal && (

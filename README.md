@@ -1,10 +1,11 @@
-# 🪄 PasteMagic — Smart Clipboard Styling Sanitizer
+# PasteMagic — Smart Clipboard Styling Sanitizer
 
 > **Keep the styling you need, strip the junk you don't.**  
-> A surgical, client-side clipboard filter between messy web pages and your clean documents.
+> A fast, 100% client-side clipboard filter between messy web pages, Google Docs, or Microsoft Word and your clean documents.  
+> **Live App:** [https://pastemagic.vercel.app/](https://pastemagic.vercel.app/) · **Built by:** [Tria Morph Systems](https://triamorphsystems.com/)
 
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)]()
-[![Tests](https://img.shields.io/badge/tests-8%20passed-success)]()
+[![Live App](https://img.shields.io/badge/live-pastemagic.vercel.app-4f46e5)](https://pastemagic.vercel.app/)
+[![Built by Tria Morph Systems](https://img.shields.io/badge/built%20by-Tria%20Morph%20Systems-0f172a)](https://triamorphsystems.com/)
 [![Zero Cloud Leakage](https://img.shields.io/badge/privacy-100%25%20client--side-blue)]()
 [![License](https://img.shields.io/badge/license-MIT-purple)]()
 
@@ -135,7 +136,7 @@ npx vercel --prod
 
 ---
 
-## 📜 License
+## 📜 License & Ownership
 
-MIT License. Designed and crafted with precision.
+MIT License. Built and owned by **[Tria Morph Systems](https://triamorphsystems.com/)** · Live at [https://pastemagic.vercel.app/](https://pastemagic.vercel.app/).
 

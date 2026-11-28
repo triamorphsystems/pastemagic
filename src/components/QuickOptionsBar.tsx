@@ -87,14 +87,16 @@ export const QuickOptionsBar: React.FC<QuickOptionsBarProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={onToggleAllRules}
+            aria-expanded={showAllRules}
             className={`flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg border transition-colors cursor-pointer ${
               showAllRules
                 ? 'bg-slate-900 text-white dark:bg-neutral-100 dark:text-neutral-900 border-slate-900 dark:border-neutral-100 font-medium'
                 : 'text-slate-600 dark:text-neutral-400 border-slate-200 dark:border-neutral-800 hover:bg-slate-100 dark:hover:bg-neutral-800'
             }`}
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 stroke-[1.75]" />
+            <SlidersHorizontal className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>{showAllRules ? 'Less rules' : 'Advanced'}</span>
           </button>
         </div>
@@ -117,6 +119,8 @@ const ToolbarToggle: React.FC<ToolbarToggleProps> = ({
   return (
     <button
       type="button"
+      role="checkbox"
+      aria-checked={checked}
       onClick={onChange}
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer select-none ${
         checked
@@ -125,6 +129,7 @@ const ToolbarToggle: React.FC<ToolbarToggleProps> = ({
       }`}
     >
       <div
+        aria-hidden="true"
         className={`w-3.5 h-3.5 rounded flex items-center justify-center transition-colors ${
           checked
             ? 'bg-indigo-600 text-white dark:bg-indigo-500'

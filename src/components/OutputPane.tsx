@@ -76,8 +76,11 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
       {/* Pane Header Tabs */}
       <div className="px-4 py-2.5 border-b border-slate-100 dark:border-neutral-800/80 bg-slate-50/50 dark:bg-neutral-900/30 flex flex-wrap items-center justify-between gap-2">
         {/* Tabs */}
-        <div className="flex items-center gap-1">
+        <div role="tablist" aria-label="Output format" className="flex items-center gap-1">
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'preview'}
             onClick={() => setActiveTab('preview')}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs transition-colors cursor-pointer ${
               activeTab === 'preview'
@@ -85,11 +88,14 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
                 : 'text-slate-500 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-200'
             }`}
           >
-            <Eye className="w-3.5 h-3.5 stroke-[1.75]" />
+            <Eye className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>Preview</span>
           </button>
 
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'markdown'}
             onClick={() => setActiveTab('markdown')}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs transition-colors cursor-pointer ${
               activeTab === 'markdown'
@@ -97,11 +103,14 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
                 : 'text-slate-500 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-200'
             }`}
           >
-            <FileText className="w-3.5 h-3.5 stroke-[1.75]" />
+            <FileText className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>Markdown</span>
           </button>
 
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'html'}
             onClick={() => setActiveTab('html')}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs transition-colors cursor-pointer ${
               activeTab === 'html'
@@ -109,11 +118,14 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
                 : 'text-slate-500 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-200'
             }`}
           >
-            <Code className="w-3.5 h-3.5 stroke-[1.75]" />
+            <Code className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>HTML</span>
           </button>
 
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'text'}
             onClick={() => setActiveTab('text')}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs transition-colors cursor-pointer ${
               activeTab === 'text'
@@ -121,7 +133,7 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
                 : 'text-slate-500 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-200'
             }`}
           >
-            <AlignLeft className="w-3.5 h-3.5 stroke-[1.75]" />
+            <AlignLeft className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>Plain</span>
           </button>
         </div>

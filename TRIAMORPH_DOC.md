@@ -3,7 +3,7 @@
 
 - **Live Application:** [https://pastemagic.vercel.app/](https://pastemagic.vercel.app/)
 - **Source Repository:** [https://github.com/triamorphsystems/pastemagic](https://github.com/triamorphsystems/pastemagic)
-- **Built By:** Tria Morph Systems
+- **Built By:** [Tria Morph Systems](https://triamorphsystems.com/)
 - **Target Audience:** Developers, writers, researchers, students, and professionals copying rich text into Google Docs, Microsoft Word, Notion, Slack, and email.
 
 ---
@@ -171,5 +171,5 @@ The project is deployed on **Vercel** with continuous deployment from GitHub:
 
 ---
 
-*Authored by Tria Morph Systems · 2026*
+*Authored and owned by [Tria Morph Systems](https://triamorphsystems.com/) · 2026*
 

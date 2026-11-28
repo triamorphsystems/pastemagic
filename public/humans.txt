@@ -1,0 +1,13 @@
+/* TEAM */
+  Owner & Builder: Tria Morph Systems
+  Website: https://triamorphsystems.com/
+  Contact: triamorphsystem@gmail.com
+  GitHub: https://github.com/triamorphsystems/pastemagic
+
+/* SITE */
+  Name: PasteMagic
+  URL: https://pastemagic.vercel.app/
+  Last update: 2026-11-28
+  Language: English
+  Standards: HTML5, CSS3, TypeScript, React 19, Tailwind CSS v4, Schema.org JSON-LD, llms.txt
+  Hosting: Vercel

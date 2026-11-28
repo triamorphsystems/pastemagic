@@ -29,15 +29,20 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-black/30 backdrop-blur-xs flex justify-end">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Recent clips history"
+      className="fixed inset-0 z-50 overflow-hidden bg-black/30 backdrop-blur-xs flex justify-end"
+    >
       <div className="w-full max-w-sm bg-white dark:bg-[#141415] border-l border-neutral-200 dark:border-neutral-800 h-full flex flex-col shadow-xl">
         {/* Header */}
         <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-neutral-400 stroke-[1.75]" />
-            <h3 className="font-medium text-xs text-neutral-900 dark:text-neutral-100">
+            <Clock className="w-4 h-4 text-neutral-400 stroke-[1.75]" aria-hidden="true" />
+            <h2 className="font-medium text-xs text-neutral-900 dark:text-neutral-100">
               Recent clips
-            </h3>
+            </h2>
             <span className="text-[11px] font-mono text-neutral-400">
               ({history.length})
             </span>
@@ -46,18 +51,22 @@ export const HistoryDrawer: React.FC<HistoryDrawerProps> = ({
           <div className="flex items-center gap-1">
             {history.length > 0 && (
               <button
+                type="button"
                 onClick={onClearAll}
                 className="p-1 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 rounded-md transition-colors cursor-pointer"
                 title="Clear all"
+                aria-label="Clear all history"
               >
-                <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" />
+                <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
               </button>
             )}
             <button
+              type="button"
               onClick={onClose}
+              aria-label="Close recent clips"
               className="p-1 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 rounded-md transition-colors cursor-pointer"
             >
-              <X className="w-4 h-4 stroke-[1.75]" />
+              <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -3,7 +3,6 @@ import {
   Clipboard,
   Trash2,
   FileText,
-  Sparkles,
 } from 'lucide-react';
 import { SAMPLES } from '../utils/samples';
 import { readClipboard } from '../utils/clipboard';
@@ -89,6 +88,7 @@ export const InputPane: React.FC<InputPaneProps> = ({
         <div className="flex items-center gap-1.5">
           {/* Sample Selector */}
           <select
+            aria-label="Load sample text"
             onChange={(e) => {
               if (e.target.value) {
                 onLoadSample(e.target.value);
@@ -110,22 +110,26 @@ export const InputPane: React.FC<InputPaneProps> = ({
 
           {/* Paste Button */}
           <button
+            type="button"
             onClick={handleManualPasteClick}
             className="flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg text-slate-700 dark:text-neutral-300 border border-slate-200 dark:border-neutral-700 hover:bg-slate-100 dark:hover:bg-neutral-800 cursor-pointer transition-colors"
             title="Paste from clipboard"
+            aria-label="Paste from clipboard"
           >
-            <Clipboard className="w-3.5 h-3.5 stroke-[1.75]" />
+            <Clipboard className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             <span>Paste</span>
           </button>
 
           {/* Clear */}
           {rawInput && (
             <button
+              type="button"
               onClick={onClear}
               className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-neutral-200 rounded-lg transition-colors cursor-pointer"
               title="Clear input"
+              aria-label="Clear input"
             >
-              <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" />
+              <Trash2 className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -177,6 +181,9 @@ export const InputPane: React.FC<InputPaneProps> = ({
         <div
           ref={editableRef}
           contentEditable
+          role="textbox"
+          aria-multiline="true"
+          aria-label="Raw clipboard input editor"
           onPaste={handlePasteEvent}
           onInput={handleInput}
           className="min-h-full text-sm text-slate-800 dark:text-neutral-200 outline-none whitespace-pre-wrap break-words font-sans leading-relaxed"

@@ -1,0 +1,46 @@
+# PasteMagic: Complete Technical & Operational Guide
+Owner & Publisher: Tria Morph Systems (https://triamorphsystems.com/)
+Application URL: https://pastemagic.vercel.app/
+Repository: https://github.com/triamorphsystems/pastemagic
+Contact: triamorphsystem@gmail.com
+License: MIT
+
+## 1. Problem Statement
+Modern rich-text copy operations capture substantial unwanted CSS rules, inline styles, font families (e.g., Arial, Comic Sans), irregular font sizes (e.g., 13.5px), neon background highlights, marketing tracking parameters (e.g., utm_source, fbclid, gclid), and Microsoft Word/Google Docs metadata wrappers.
+Using plain-text editors like Notepad strips all formatting, destroying bold emphasis, italics, lists, headings, and working hyperlinks. PasteMagic by Tria Morph Systems provides an instant, in-browser surgical filter.
+
+## 2. Core Functional Specifications
+1. **Semantic Recovery**:
+   - Converts Google Docs styled `<span>` elements (`font-weight: 700`, `font-style: italic`) into semantic `<strong>` and `<em>` tags.
+   - Cleans Microsoft Word `class="MsoNormal"` and `mso-*` styling rules.
+   - Converts curly smart quotes (`“”`, `‘’`) to straight quotes (`""`, `''`).
+   - Removes invisible zero-width spaces (`\u200B`, `\uFEFF`) and normalizes non-breaking spaces.
+2. **Granular Control Options**:
+   - Keep Bold, Keep Italic, Keep Underline, Keep Strikethrough, Keep Sub/Superscripts, Keep Inline Code
+   - Keep Lists (unordered and ordered), Keep Tables (clean semantic or flattened)
+   - Keep Headings (H1 through H6, or flatten to bold/paragraph)
+   - Keep Blockquotes, Keep Code Blocks, Keep Horizontal Rules
+   - Keep Links (with automated UTM/tracking parameter stripping and optional target="_blank")
+   - Strip inline styles, font families, font sizes, text colors, background highlights, classes, and IDs
+3. **Multi-MIME Clipboard Output**:
+   - Uses `new ClipboardItem({ 'text/html': htmlBlob, 'text/plain': textBlob })` so destinations (Google Docs, Microsoft Word, Slack, Notion, Gmail) receive high-fidelity semantic rich text.
+4. **Keyboard Acceleration**:
+   - `Ctrl+V` / `Cmd+V` anywhere on the page auto-captures and sanitizes clipboard text.
+   - `Ctrl+C` / `Cmd+C` anywhere on the page auto-copies clean formatted rich text.
+   - `Ctrl+Enter` / `Cmd+Enter` explicitly copies formatted rich text.
+   - `Alt+M` copies clean Markdown.
+   - `Alt+H` copies clean HTML.
+   - `Alt+T` copies clean plain text.
+   - `Alt+C` clears the input editor.
+
+## 3. Privacy & Security Architecture
+- 100% Client-Side DOM traversal via browser `DOMParser`.
+- Zero backend API endpoints; no clipboard data leaves the user's browser environment.
+- Neutralizes dangerous URL schemes (`javascript:`, `vbscript:`, `data:`).
+- Removes inline JavaScript event handlers (`onclick`, `onload`, `onerror`).
+
+## 4. Ideal User Queries & Use Cases
+- "How to paste text without formatting but keep bold and links"
+- "Clean Google Docs or Word HTML before pasting into Notion or CMS"
+- "Remove UTM tracking parameters from copied links automatically"
+- "Online clipboard styling sanitizer built by Tria Morph Systems"

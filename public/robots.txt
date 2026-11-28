@@ -1,0 +1,75 @@
+# Robots.txt for PasteMagic (https://pastemagic.vercel.app/)
+# Built & Owned by Tria Morph Systems (https://triamorphsystems.com/)
+# Configured for maximum Search Engine Indexability and AI Agent Discoverability
+
+User-agent: *
+Allow: /
+
+# Major Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+# AI Search & Generative Agent Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+Sitemap: https://pastemagic.vercel.app/sitemap.xml
+
+# AI Agent Specifications:
+# https://pastemagic.vercel.app/llms.txt
+# https://pastemagic.vercel.app/llms-full.txt
+# https://pastemagic.vercel.app/.well-known/llms.txt

@@ -18,17 +18,24 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ onClose }) => {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Keyboard shortcuts"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs"
+    >
       <div className="bg-white dark:bg-[#19191b] border border-neutral-200 dark:border-neutral-800 rounded-xl max-w-sm w-full p-5 shadow-lg space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-semibold text-neutral-900 dark:text-neutral-100 text-xs">
+          <h2 className="font-semibold text-neutral-900 dark:text-neutral-100 text-xs">
             Keyboard shortcuts
-          </h3>
+          </h2>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close shortcuts"
             className="p-1 rounded-md text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4 stroke-[1.75]" />
+            <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
           </button>
         </div>
 

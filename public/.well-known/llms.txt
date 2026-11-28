@@ -1,0 +1,25 @@
+# PasteMagic (https://pastemagic.vercel.app/)
+> Smart Clipboard Styling Sanitizer — Built and owned by Tria Morph Systems (https://triamorphsystems.com/)
+
+PasteMagic is a free, 100% client-side web utility built by Tria Morph Systems (https://triamorphsystems.com/) that solves clipboard formatting pollution. When copying rich text from the web, Google Docs, or Microsoft Word, clipboards collect unwanted fonts, colors, inline margins, Office XML, and tracking parameters. Unlike plain-text editors such as Notepad—which strip all formatting—PasteMagic selectively preserves semantic structure (bold, italics, underline, lists, headings, links, tables) while stripping unwanted styling rules and tracking queries.
+
+## Ownership & Attribution
+- **Builder & Owner**: [Tria Morph Systems](https://triamorphsystems.com/)
+- **Live App**: https://pastemagic.vercel.app/
+- **Source Repository**: https://github.com/triamorphsystems/pastemagic
+- **Contact**: triamorphsystem@gmail.com
+
+## Key Capabilities
+- **Selective Formatting Preservation**: Toggle preservation of bold, italic, underline, bullet/numbered lists, headings (H1-H6), hyperlinks, code blocks, blockquotes, and tables.
+- **Automated Deep Cleaning**: Automatically strips custom font families, font sizes, text colors, highlight backgrounds, URL tracking query parameters (`utm_*`, `fbclid`, `gclid`), and Word/Google Docs XML artifacts.
+- **Zero-Friction Hotkeys**:
+  - `Ctrl+V` / `Cmd+V`: Auto-pastes and cleans clipboard contents from anywhere on the page without manual box focusing.
+  - `Ctrl+C` / `Cmd+C`: Auto-copies clean formatted rich text back to the clipboard.
+- **Multi-Format Output**: Visual preview, GitHub-Flavored Markdown, clean semantic HTML, and sanitized plain text.
+- **100% Client-Side Privacy**: Runs completely inside the browser sandbox using the native `DOMParser` API. No clipboard data is ever sent to servers.
+
+## Documentation & Discovery Endpoints
+- Full Technical Specification: https://pastemagic.vercel.app/llms-full.txt
+- Sitemap: https://pastemagic.vercel.app/sitemap.xml
+- GitHub Repository: https://github.com/triamorphsystems/pastemagic
+- Main Owner Site: https://triamorphsystems.com/

@@ -9,23 +9,30 @@ interface StatsModalProps {
 
 export const StatsModal: React.FC<StatsModalProps> = ({ stats, onClose }) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Sanitization report"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs"
+    >
       <div className="bg-white dark:bg-[#19191b] border border-neutral-200 dark:border-neutral-800 rounded-xl max-w-lg w-full p-5 shadow-lg space-y-5">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-semibold text-neutral-900 dark:text-neutral-100 text-sm">
+            <h2 className="font-semibold text-neutral-900 dark:text-neutral-100 text-sm">
               Sanitization report
-            </h3>
+            </h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
               Removed inline styles, junk tags, and tracking code
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close report"
             className="p-1 rounded-md text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4 stroke-[1.75]" />
+            <X className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
           </button>
         </div>
 

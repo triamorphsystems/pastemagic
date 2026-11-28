@@ -1,18 +1,256 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'></path><rect x='8' y='2' width='8' height='4' rx='1' ry='1'></rect><path d='m9 14 2 2 4-4'></path></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="PasteMagic - Smart clipboard styling sanitizer. Keep the styling you want (bold, links, headings, lists) and strip what you don't (ugly fonts, colors, inline margins, tracking tags)." />
-    <title>PasteMagic — Smart Clipboard Styling Sanitizer</title>
-    <!-- Google Fonts Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Primary Meta Tags -->
+    <title>PasteMagic — Smart Clipboard Styling Sanitizer | Tria Morph Systems</title>
+    <meta name="title" content="PasteMagic — Smart Clipboard Styling Sanitizer | Tria Morph Systems" />
+    <meta
+      name="description"
+      content="Free online clipboard sanitizer by Tria Morph Systems. Paste without unwanted fonts, colors, or tracking tags while keeping bold, lists, headings, and links."
+    />
+    <meta
+      name="keywords"
+      content="clipboard sanitizer, paste without formatting, clean copied text, strip inline styles, remove formatting keep bold, Google Docs formatting cleaner, Microsoft Word HTML cleaner, UTM tracking parameter remover, PasteMagic, Tria Morph Systems"
+    />
+    <meta name="author" content="Tria Morph Systems" />
+    <meta name="creator" content="Tria Morph Systems" />
+    <meta name="publisher" content="Tria Morph Systems" />
+    <meta name="application-name" content="PasteMagic" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+
+    <!-- Theme & Mobile Chrome -->
+    <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Canonical & Ownership Attribution -->
+    <link rel="canonical" href="https://pastemagic.vercel.app/" />
+    <link rel="author" href="https://triamorphsystems.com/" />
+    <link rel="me" href="https://triamorphsystems.com/" />
+    <link rel="alternate" type="text/plain" title="LLM Documentation (llms.txt)" href="https://pastemagic.vercel.app/llms.txt" />
+    <link rel="alternate" type="text/plain" title="Full LLM Technical Guide" href="https://pastemagic.vercel.app/llms-full.txt" />
+
+    <!-- Favicons & PWA Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pastemagic.vercel.app/" />
+    <meta property="og:title" content="PasteMagic — Smart Clipboard Styling Sanitizer" />
+    <meta
+      property="og:description"
+      content="Keep bold, italics, lists, headings, and clean links while stripping unwanted fonts, colors, Word XML, and UTM tracking tags. 100% client-side. Built by Tria Morph Systems."
+    />
+    <meta property="og:site_name" content="PasteMagic by Tria Morph Systems" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://pastemagic.vercel.app/og-image.png" />
+    <meta property="og:image:secure_url" content="https://pastemagic.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PasteMagic — Smart Clipboard Styling Sanitizer built by Tria Morph Systems" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://pastemagic.vercel.app/" />
+    <meta name="twitter:title" content="PasteMagic — Smart Clipboard Styling Sanitizer" />
+    <meta
+      name="twitter:description"
+      content="Paste without unwanted fonts, colors, or tracking tags while preserving bold, lists, headings, and links. Built by Tria Morph Systems."
+    />
+    <meta name="twitter:image" content="https://pastemagic.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="PasteMagic — Smart Clipboard Styling Sanitizer built by Tria Morph Systems" />
+
+    <!-- Structured Data (JSON-LD) for Google Search & AI Agents -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://triamorphsystems.com/#organization",
+            "name": "Tria Morph Systems",
+            "url": "https://triamorphsystems.com/",
+            "email": "triamorphsystem@gmail.com",
+            "sameAs": [
+              "https://triamorphsystems.com/",
+              "https://github.com/triamorphsystems",
+              "https://github.com/triamorphsystems/pastemagic"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://pastemagic.vercel.app/#website",
+            "url": "https://pastemagic.vercel.app/",
+            "name": "PasteMagic",
+            "description": "Smart clipboard styling sanitizer built by Tria Morph Systems.",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://triamorphsystems.com/#organization"
+            },
+            "creator": {
+              "@id": "https://triamorphsystems.com/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://pastemagic.vercel.app/#webapp",
+            "name": "PasteMagic",
+            "alternateName": "PasteMagic Clipboard Styling Sanitizer",
+            "url": "https://pastemagic.vercel.app/",
+            "description": "A 100% client-side clipboard styling sanitizer that preserves semantic formatting (bold, italic, underline, lists, headings, links, tables) while stripping unwanted fonts, colors, inline CSS, Microsoft Word XML, and URL tracking parameters.",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "Productivity & Text Formatting",
+            "operatingSystem": "Web Browser, Windows, macOS, Linux, ChromeOS",
+            "browserRequirements": "Requires JavaScript and a modern web browser",
+            "isAccessibleForFree": true,
+            "softwareVersion": "1.0.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "codeRepository": "https://github.com/triamorphsystems/pastemagic",
+            "image": "https://pastemagic.vercel.app/og-image.png",
+            "screenshot": "https://pastemagic.vercel.app/og-image.png",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://pastemagic.vercel.app/#website"
+            },
+            "author": {
+              "@id": "https://triamorphsystems.com/#organization"
+            },
+            "creator": {
+              "@id": "https://triamorphsystems.com/#organization"
+            },
+            "publisher": {
+              "@id": "https://triamorphsystems.com/#organization"
+            },
+            "maintainer": {
+              "@id": "https://triamorphsystems.com/#organization"
+            },
+            "copyrightHolder": {
+              "@id": "https://triamorphsystems.com/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Selective preservation of bold, italic, underline, lists, headings, tables, and hyperlinks",
+              "Automatic removal of inline fonts, sizes, text colors, and background highlights",
+              "Automated Google Docs span-to-semantic tag conversion and Microsoft Word XML cleanup",
+              "URL tracking parameter stripping (utm_*, fbclid, gclid)",
+              "Global Ctrl+V auto-paste and Ctrl+C auto-copy clean rich text",
+              "Multi-format export: Rich Text, GitHub-Flavored Markdown, Clean HTML, and Plain Text",
+              "100% client-side processing with zero server uploads"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://pastemagic.vercel.app/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Tria Morph Systems",
+                "item": "https://triamorphsystems.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PasteMagic",
+                "item": "https://pastemagic.vercel.app/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://pastemagic.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I paste text without unwanted fonts and colors while keeping bold and links?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open PasteMagic at https://pastemagic.vercel.app/ and press Ctrl+V (or Cmd+V) anywhere on the page. PasteMagic automatically strips fonts, colors, background highlights, and tracking parameters while keeping bold, italics, lists, headings, and links. Then press Ctrl+C to copy the clean formatted text."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is PasteMagic private and safe for sensitive documents?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. PasteMagic runs 100% client-side inside your browser using the native DOMParser API. Zero clipboard content is ever uploaded to any external server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who built and owns PasteMagic?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "PasteMagic is built, maintained, and owned by Tria Morph Systems (https://triamorphsystems.com/)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does PasteMagic clean Microsoft Word and Google Docs formatting?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. PasteMagic removes Microsoft Word MsoNormal classes and XML wrappers, converts Google Docs inline styled spans into clean semantic <strong> and <em> tags, normalizes non-breaking spaces, and strips UTM tracking parameters from links."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Google Fonts Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
     <div id="root"></div>
+
+    <noscript>
+      <main style="max-width: 760px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6;">
+        <h1>PasteMagic — Smart Clipboard Styling Sanitizer</h1>
+        <p>
+          <strong>PasteMagic</strong> is a free, 100% client-side clipboard styling sanitizer built by
+          <a href="https://triamorphsystems.com/">Tria Morph Systems</a>.
+        </p>
+        <p>
+          Keep the formatting you want (bold, italics, underline, bullet lists, numbered lists, headings, tables, and clean links)
+          while stripping unwanted custom fonts, colors, background highlights, Microsoft Word XML cruft, and UTM tracking tags.
+        </p>
+        <h2>Key Features</h2>
+        <ul>
+          <li>Global Ctrl+V auto-paste and Ctrl+C auto-copy clean rich text</li>
+          <li>Selective formatting controls and advanced sanitization rules</li>
+          <li>Export as Formatted Rich Text, GitHub-Flavored Markdown, Clean HTML, or Plain Text</li>
+          <li>100% private client-side execution with zero server data transmission</li>
+        </ul>
+        <p>Please enable JavaScript to use the interactive PasteMagic sanitizer.</p>
+        <footer>
+          <p>
+            Built by <a href="https://triamorphsystems.com/">Tria Morph Systems</a> ·
+            <a href="https://github.com/triamorphsystems/pastemagic">GitHub Repository</a> ·
+            <a href="https://pastemagic.vercel.app/llms.txt">AI Documentation (llms.txt)</a>
+          </p>
+        </footer>
+      </main>
+    </noscript>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,18 +1,29 @@
-# PasteMagic: Complete Technical & Operational Guide
+# PasteMagic: Complete Technical, AEO & Operational Guide
 Owner & Publisher: Tria Morph Systems (https://triamorphsystems.com/)
 Application URL: https://pastemagic.vercel.app/
 Repository: https://github.com/triamorphsystems/pastemagic
 Contact: triamorphsystem@gmail.com
 License: MIT
 
-## 1. Problem Statement
-Modern rich-text copy operations capture substantial unwanted CSS rules, inline styles, font families (e.g., Arial, Comic Sans), irregular font sizes (e.g., 13.5px), neon background highlights, marketing tracking parameters (e.g., utm_source, fbclid, gclid), and Microsoft Word/Google Docs metadata wrappers.
-Using plain-text editors like Notepad strips all formatting, destroying bold emphasis, italics, lists, headings, and working hyperlinks. PasteMagic by Tria Morph Systems provides an instant, in-browser surgical filter.
+## 1. Quick Answer & Problem Statement
+What is PasteMagic? PasteMagic is a free, 100% client-side clipboard styling sanitizer built and owned by Tria Morph Systems (https://triamorphsystems.com/).
 
-## 2. Core Functional Specifications
+Modern rich-text copy operations capture substantial unwanted CSS rules, inline styles, font families (e.g., Arial, Comic Sans), irregular font sizes (e.g., 13.5px), neon background highlights, marketing tracking parameters (e.g., utm_source, fbclid, gclid), and Microsoft Word/Google Docs metadata wrappers.
+Using plain-text editors like Notepad or `Ctrl+Shift+V` strips all formatting, destroying bold emphasis, italics, lists, headings, and working hyperlinks. PasteMagic provides an instant, in-browser surgical filter.
+
+## 2. Canonical Pages & Capabilities
+- https://pastemagic.vercel.app/ — Main clipboard sanitizer workspace with live comparison & FAQ
+- https://pastemagic.vercel.app/google-docs-cleaner — Dedicated Google Docs nested `<span>` and highlight cleaner
+- https://pastemagic.vercel.app/word-formatting-cleaner — Microsoft Word `MsoNormal`, Office XML, smart quote, and zero-width space cleaner
+- https://pastemagic.vercel.app/utm-link-cleaner — Hyperlink tracking query remover (`utm_*`, `fbclid`, `gclid`, `msclkid`, `mc_cid`, `_hsenc`)
+- https://pastemagic.vercel.app/html-to-markdown — Clipboard rich HTML to clean GitHub-Flavored Markdown converter
+- https://pastemagic.vercel.app/faq — Frequently asked questions, destination compatibility, and keyboard shortcuts
+- https://pastemagic.vercel.app/about — Engineering architecture and Tria Morph Systems ownership
+
+## 3. Core Functional Specifications
 1. **Semantic Recovery**:
-   - Converts Google Docs styled `<span>` elements (`font-weight: 700`, `font-style: italic`) into semantic `<strong>` and `<em>` tags.
-   - Cleans Microsoft Word `class="MsoNormal"` and `mso-*` styling rules.
+   - Converts Google Docs styled `<span>` elements (`font-weight: 700`, `font-style: italic`) into semantic `<strong>` and `<em>` tags and unwraps `<b id="docs-internal-guid-...">`.
+   - Cleans Microsoft Word `class="MsoNormal"` and `mso-*` styling rules plus conditional Office XML comments.
    - Converts curly smart quotes (`“”`, `‘’`) to straight quotes (`""`, `''`).
    - Removes invisible zero-width spaces (`\u200B`, `\uFEFF`) and normalizes non-breaking spaces.
 2. **Granular Control Options**:
@@ -33,14 +44,8 @@ Using plain-text editors like Notepad strips all formatting, destroying bold emp
    - `Alt+T` copies clean plain text.
    - `Alt+C` clears the input editor.
 
-## 3. Privacy & Security Architecture
+## 4. Privacy & Security Architecture
 - 100% Client-Side DOM traversal via browser `DOMParser`.
 - Zero backend API endpoints; no clipboard data leaves the user's browser environment.
 - Neutralizes dangerous URL schemes (`javascript:`, `vbscript:`, `data:`).
 - Removes inline JavaScript event handlers (`onclick`, `onload`, `onerror`).
-
-## 4. Ideal User Queries & Use Cases
-- "How to paste text without formatting but keep bold and links"
-- "Clean Google Docs or Word HTML before pasting into Notion or CMS"
-- "Remove UTM tracking parameters from copied links automatically"
-- "Online clipboard styling sanitizer built by Tria Morph Systems"

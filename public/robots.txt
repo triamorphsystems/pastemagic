@@ -1,6 +1,6 @@
 # Robots.txt for PasteMagic (https://pastemagic.vercel.app/)
 # Built & Owned by Tria Morph Systems (https://triamorphsystems.com/)
-# Configured for maximum Search Engine Indexability and AI Agent Discoverability
+# Configured for maximum Search Engine Indexability, AEO, and GEO / AI Discoverability
 
 User-agent: *
 Allow: /
@@ -10,6 +10,9 @@ User-agent: Googlebot
 Allow: /
 
 User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-InspectionTool
 Allow: /
 
 User-agent: Bingbot
@@ -27,7 +30,7 @@ Allow: /
 User-agent: Yandex
 Allow: /
 
-# AI Search & Generative Agent Crawlers
+# AI Search & Generative Engine Crawlers (AEO / GEO)
 User-agent: GPTBot
 Allow: /
 

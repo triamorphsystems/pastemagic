@@ -6,6 +6,7 @@ import {
   Keyboard,
   Sparkles,
 } from 'lucide-react';
+import { RoutePath } from '../data/pages';
 
 interface NavbarProps {
   darkMode: boolean;
@@ -13,6 +14,10 @@ interface NavbarProps {
   onOpenHistory: () => void;
   onOpenShortcuts: () => void;
   historyCount: number;
+  title: string;
+  subtitle: string;
+  currentPath: RoutePath;
+  onNavigate: (path: RoutePath) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -21,30 +26,68 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenHistory,
   onOpenShortcuts,
   historyCount,
+  title,
+  subtitle,
+  currentPath,
+  onNavigate,
 }) => {
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, path: RoutePath) => {
+    e.preventDefault();
+    onNavigate(path);
+  };
+
   return (
     <header className="border-b border-slate-200/80 dark:border-neutral-800/80 bg-white/90 dark:bg-[#111318]/90 backdrop-blur-md sticky top-0 z-30 transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-4">
         {/* Brand */}
-        <div className="flex items-center gap-2.5">
+        <a
+          href="/"
+          onClick={(e) => go(e, '/')}
+          className="flex items-center gap-2.5 min-w-0 group"
+        >
           <div
-            className="w-8 h-8 rounded-lg bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center shadow-xs"
+            className="w-8 h-8 rounded-lg bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center shadow-xs shrink-0"
             aria-hidden="true"
           >
             <Sparkles className="w-4 h-4 stroke-[2]" />
           </div>
-          <div className="flex flex-col">
-            <h1 className="font-semibold text-sm tracking-tight text-slate-900 dark:text-neutral-100 leading-tight">
-              PasteMagic
+          <div className="flex flex-col min-w-0">
+            <h1 className="font-semibold text-sm tracking-tight text-slate-900 dark:text-neutral-100 leading-tight truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              {title}
             </h1>
-            <p className="text-[11px] text-slate-500 dark:text-neutral-400">
-              Paste without unwanted styling
+            <p className="text-[11px] text-slate-500 dark:text-neutral-400 truncate">
+              {subtitle}
             </p>
           </div>
-        </div>
+        </a>
 
         {/* Right Actions */}
-        <nav aria-label="Application controls" className="flex items-center gap-2">
+        <nav aria-label="Application controls" className="flex items-center gap-2 shrink-0">
+          <div className="hidden md:flex items-center gap-1 mr-1 text-xs">
+            <a
+              href="/faq"
+              onClick={(e) => go(e, '/faq')}
+              className={`px-2 py-1 rounded-md transition-colors ${
+                currentPath === '/faq'
+                  ? 'text-indigo-600 dark:text-indigo-400 font-medium bg-indigo-50/70 dark:bg-indigo-950/40'
+                  : 'text-slate-500 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-100'
+              }`}
+            >
+              FAQ
+            </a>
+            <a
+              href="/about"
+              onClick={(e) => go(e, '/about')}
+              className={`px-2 py-1 rounded-md transition-colors ${
+                currentPath === '/about'
+                  ? 'text-indigo-600 dark:text-indigo-400 font-medium bg-indigo-50/70 dark:bg-indigo-950/40'
+                  : 'text-slate-500 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-100'
+              }`}
+            >
+              About
+            </a>
+          </div>
+
           {/* Light / Dark Mode Segmented Toggle */}
           <div
             role="group"

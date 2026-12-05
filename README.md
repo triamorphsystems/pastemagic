@@ -26,7 +26,13 @@ When you copy text from modern websites, blogs, Microsoft Word, or Google Docs, 
 Using **Notepad** is the old-school workaround, but it acts like a sledgehammer: it obliterates **everything**, including your **bold emphasis**, *italics*, bullet points, numbered lists, headings, and working hyperlinks. You end up wasting time manually reformatting the text.
 
 ### The PasteMagic Solution
-**PasteMagic** is a surgical clipboard sanitizer. It lets you select exactly which styling you want to preserve and which to strip—or simply use one-click presets like **Doc Ready**.
+**PasteMagic** is a surgical clipboard sanitizer. It lets you select exactly which styling you want to preserve and which to strip—or use specialized tools:
+- [Google Docs Formatting Cleaner](https://pastemagic.vercel.app/google-docs-cleaner)
+- [Microsoft Word HTML & MsoNormal Cleaner](https://pastemagic.vercel.app/word-formatting-cleaner)
+- [UTM & Tracking Parameter Cleaner](https://pastemagic.vercel.app/utm-link-cleaner)
+- [Clipboard HTML to Markdown Converter](https://pastemagic.vercel.app/html-to-markdown)
+- [FAQ & Keyboard Shortcuts](https://pastemagic.vercel.app/faq)
+- [About PasteMagic & Tria Morph Systems](https://pastemagic.vercel.app/about)
 
 ---
 

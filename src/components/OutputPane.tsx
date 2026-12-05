@@ -14,6 +14,7 @@ interface OutputPaneProps {
   sanitized: SanitizerResult;
   onShowToast: (msg: string, type?: 'success' | 'info' | 'error') => void;
   onOpenStats: () => void;
+  defaultTab?: 'preview' | 'markdown' | 'html' | 'text';
 }
 
 type TabType = 'preview' | 'markdown' | 'html' | 'text';
@@ -22,9 +23,14 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
   sanitized,
   onShowToast,
   onOpenStats,
+  defaultTab = 'preview',
 }) => {
-  const [activeTab, setActiveTab] = useState<TabType>('preview');
+  const [activeTab, setActiveTab] = useState<TabType>(defaultTab);
   const [copiedFormat, setCopiedFormat] = useState<string | null>(null);
+
+  React.useEffect(() => {
+    setActiveTab(defaultTab);
+  }, [defaultTab]);
 
   const { cleanHtml, cleanText, cleanMarkdown, stats } = sanitized;
   const hasContent = Boolean(cleanHtml && cleanHtml.trim());

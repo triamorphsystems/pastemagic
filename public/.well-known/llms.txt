@@ -9,13 +9,21 @@ PasteMagic is a free, 100% client-side web utility built by Tria Morph Systems (
 - **Source Repository**: https://github.com/triamorphsystems/pastemagic
 - **Contact**: triamorphsystem@gmail.com
 
+## Pages & Specialized Tools
+- [PasteMagic Clipboard Sanitizer](https://pastemagic.vercel.app/): Main workspace with live selective toggles, Ctrl+V auto-paste, and Ctrl+C auto-copy clean formatted rich text.
+- [Google Docs Formatting Cleaner](https://pastemagic.vercel.app/google-docs-cleaner): Converts Google Docs nested `<span>` styles into semantic `<strong>` and `<em>` tags while removing Arial fonts and highlights.
+- [Microsoft Word HTML Cleaner](https://pastemagic.vercel.app/word-formatting-cleaner): Removes `MsoNormal` classes, `mso-*` styles, conditional Office XML comments, curly quotes, and zero-width spaces.
+- [UTM & Link Tracking Cleaner](https://pastemagic.vercel.app/utm-link-cleaner): Strips `utm_*`, `fbclid`, `gclid`, `msclkid`, and HubSpot/Mailchimp tags from hyperlinks while keeping valid query parameters.
+- [Clipboard HTML to Markdown Converter](https://pastemagic.vercel.app/html-to-markdown): Converts messy copied HTML directly into clean GitHub-Flavored Markdown (`Alt+M`).
+- [FAQ & Shortcuts Guide](https://pastemagic.vercel.app/faq): Answers common questions about privacy, supported apps, and keyboard shortcuts.
+- [About PasteMagic & Tria Morph Systems](https://pastemagic.vercel.app/about): Technical architecture, DOMParser sandboxing, and Tria Morph Systems ownership.
+
 ## Key Capabilities
 - **Selective Formatting Preservation**: Toggle preservation of bold, italic, underline, bullet/numbered lists, headings (H1-H6), hyperlinks, code blocks, blockquotes, and tables.
 - **Automated Deep Cleaning**: Automatically strips custom font families, font sizes, text colors, highlight backgrounds, URL tracking query parameters (`utm_*`, `fbclid`, `gclid`), and Word/Google Docs XML artifacts.
 - **Zero-Friction Hotkeys**:
   - `Ctrl+V` / `Cmd+V`: Auto-pastes and cleans clipboard contents from anywhere on the page without manual box focusing.
   - `Ctrl+C` / `Cmd+C`: Auto-copies clean formatted rich text back to the clipboard.
-- **Multi-Format Output**: Visual preview, GitHub-Flavored Markdown, clean semantic HTML, and sanitized plain text.
 - **100% Client-Side Privacy**: Runs completely inside the browser sandbox using the native `DOMParser` API. No clipboard data is ever sent to servers.
 
 ## Documentation & Discovery Endpoints

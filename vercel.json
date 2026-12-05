@@ -3,12 +3,8 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/((?!robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|humans\\.txt|manifest\\.json|favicon\\.svg|favicon\\.ico|og-image\\.png|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png|\\.well-known/|assets/).*)",
-      "destination": "/index.html"
-    }
-  ],
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
@@ -36,6 +32,15 @@
       ]
     },
     {
+      "source": "/404",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
@@ -45,7 +50,7 @@
       ]
     },
     {
-      "source": "/(robots\\.txt|llms\\.txt|llms-full\\.txt|humans\\.txt)",
+      "source": "/(robots\\.txt|llms\\.txt|llms-full\\.txt|humans\\.txt|e4b9c2a18f3d47b69a0c5e2d1f8a7b3c\\.txt)",
       "headers": [
         {
           "key": "Content-Type",

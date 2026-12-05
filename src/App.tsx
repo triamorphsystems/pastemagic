@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { FilterOptions, SanitizerResult } from './types';
 import { DEFAULT_FILTER_OPTIONS } from './utils/presets';
 import { sanitizeContent } from './utils/sanitizer';
@@ -13,17 +13,44 @@ import { StatsModal } from './components/StatsModal';
 import { HistoryDrawer, HistoryItem } from './components/HistoryDrawer';
 import { ShortcutsModal } from './components/ShortcutsModal';
 import { Toast, ToastMessage } from './components/Toast';
+import { PageSections } from './components/PageSections';
+import {
+  PAGES,
+  RoutePath,
+  normalizePath,
+  OWNER_URL,
+  OWNER_NAME,
+  REPO_URL,
+} from './data/pages';
 
-export const App: React.FC = () => {
-  // Theme state: default to clean light mode
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    const saved = localStorage.getItem('pastemagic_theme');
-    if (saved === 'dark') return true;
-    if (saved === 'light') return false;
-    return false;
+interface AppProps {
+  initialPath?: string;
+}
+
+export const App: React.FC<AppProps> = ({ initialPath }) => {
+  // Route state (SSR-safe)
+  const [currentPath, setCurrentPath] = useState<RoutePath>(() => {
+    if (initialPath) return normalizePath(initialPath);
+    if (typeof window !== 'undefined') return normalizePath(window.location.pathname);
+    return '/';
   });
 
+  const activePage = PAGES[currentPath];
+
+  // Theme state: deterministic default for SSR hydration, then sync from localStorage on mount
+  const [darkMode, setDarkMode] = useState<boolean>(false);
+  const themeInitialized = useRef<boolean>(false);
+
   useEffect(() => {
+    const saved = localStorage.getItem('pastemagic_theme');
+    themeInitialized.current = true;
+    if (saved === 'dark') {
+      setDarkMode(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!themeInitialized.current) return;
     if (darkMode) {
       document.documentElement.classList.add('dark');
       localStorage.setItem('pastemagic_theme', 'dark');
@@ -33,6 +60,33 @@ export const App: React.FC = () => {
     }
   }, [darkMode]);
 
+  // Listen for browser back/forward navigation & sync meta tags on SPA transitions
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    document.title = activePage.title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', activePage.description);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', activePage.canonical);
+  }, [activePage]);
+
+  const handleNavigate = useCallback((path: RoutePath) => {
+    if (typeof window !== 'undefined' && window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+    setCurrentPath(path);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
   // Core filter options
   const [filterOptions, setFilterOptions] = useState<FilterOptions>(DEFAULT_FILTER_OPTIONS);
   const [showCustomFilters, setShowCustomFilters] = useState<boolean>(false);
@@ -40,15 +94,17 @@ export const App: React.FC = () => {
   // Raw input & sanitization
   const [rawInput, setRawInput] = useState<string>('');
 
-  // History state
-  const [history, setHistory] = useState<HistoryItem[]>(() => {
+  // History state (SSR-safe initialization, load on mount)
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+
+  useEffect(() => {
     try {
       const saved = localStorage.getItem('pastemagic_history');
-      return saved ? JSON.parse(saved) : [];
+      if (saved) setHistory(JSON.parse(saved));
     } catch {
-      return [];
+      // Ignore invalid local storage state
     }
-  });
+  }, []);
 
   // Modals & Drawers
   const [showStatsModal, setShowStatsModal] = useState<boolean>(false);
@@ -259,131 +315,120 @@ export const App: React.FC = () => {
         onOpenHistory={() => setShowHistoryDrawer(true)}
         onOpenShortcuts={() => setShowShortcutsModal(true)}
         historyCount={history.length}
+        title={activePage.h1}
+        subtitle={activePage.subtitle}
+        currentPath={currentPath}
+        onNavigate={handleNavigate}
       />
 
-      {/* Main Workspace */}
-      <main aria-label="Clipboard sanitizer workspace" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-3.5">
-        {/* Core essential checkboxes on top of the box */}
-        <QuickOptionsBar
-          options={filterOptions}
-          onChange={handleCustomFilterChange}
-          onReset={handleResetFilters}
-          showAllRules={showCustomFilters}
-          onToggleAllRules={() => setShowCustomFilters((prev) => !prev)}
-        />
+      {/* Main Workspace & Content */}
+      <main
+        aria-label="Clipboard sanitizer workspace"
+        className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-3.5"
+      >
+        {activePage.showWorkspace && (
+          <>
+            {/* Core essential checkboxes on top of the box */}
+            <QuickOptionsBar
+              options={filterOptions}
+              onChange={handleCustomFilterChange}
+              onReset={handleResetFilters}
+              showAllRules={showCustomFilters}
+              onToggleAllRules={() => setShowCustomFilters((prev) => !prev)}
+            />
 
-        {/* Detailed Granular Filter Controls (if expanded) */}
-        {showCustomFilters && (
-          <FilterControls
-            options={filterOptions}
-            onChange={handleCustomFilterChange}
-            onReset={handleResetFilters}
-          />
+            {/* Detailed Granular Filter Controls (if expanded) */}
+            {showCustomFilters && (
+              <FilterControls
+                options={filterOptions}
+                onChange={handleCustomFilterChange}
+                onReset={handleResetFilters}
+              />
+            )}
+
+            {/* Dual Pane Layout: Input on left, Clean Output on right */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch flex-1">
+              {/* Left: Raw Input Dropzone */}
+              <section aria-label="Raw clipboard input" className="h-full">
+                <InputPane
+                  rawInput={rawInput}
+                  onInputChange={setRawInput}
+                  onClear={handleClear}
+                  onLoadSample={handleLoadSample}
+                  onShowToast={showToast}
+                />
+              </section>
+
+              {/* Right: Sanitized Live Output */}
+              <section aria-label="Cleaned clipboard output" className="h-full">
+                <OutputPane
+                  sanitized={sanitized}
+                  onShowToast={showToast}
+                  onOpenStats={() => setShowStatsModal(true)}
+                  defaultTab={activePage.defaultOutputTab || 'preview'}
+                />
+              </section>
+            </div>
+
+            {/* Quiet Quick Guide Bar */}
+            <div className="py-2.5 px-4 rounded-xl bg-white dark:bg-[#16181d] border border-slate-200/70 dark:border-neutral-800/70 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-neutral-400">
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="flex items-center gap-1.5 font-mono">
+                  <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-[10px] text-slate-700 dark:text-neutral-300">
+                    Ctrl+V
+                  </kbd>
+                  <span>anywhere auto-pastes</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="flex items-center gap-1.5 font-mono">
+                  <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-[10px] text-slate-700 dark:text-neutral-300">
+                    Ctrl+C
+                  </kbd>
+                  <span>auto-copies clean formatted</span>
+                </span>
+              </div>
+
+              <div className="flex items-center gap-3 text-slate-500 dark:text-neutral-400">
+                <span>100% Client-side · Private</span>
+                <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={() => setShowShortcutsModal(true)}
+                  className="hover:text-slate-800 dark:hover:text-neutral-200 underline cursor-pointer"
+                >
+                  Shortcuts
+                </button>
+              </div>
+            </div>
+          </>
         )}
 
-        {/* Dual Pane Layout: Input on left, Clean Output on right */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch flex-1">
-          {/* Left: Raw Input Dropzone */}
-          <section aria-label="Raw clipboard input" className="h-full">
-            <InputPane
-              rawInput={rawInput}
-              onInputChange={setRawInput}
-              onClear={handleClear}
-              onLoadSample={handleLoadSample}
-              onShowToast={showToast}
-            />
-          </section>
-
-          {/* Right: Sanitized Live Output */}
-          <section aria-label="Cleaned clipboard output" className="h-full">
-            <OutputPane
-              sanitized={sanitized}
-              onShowToast={showToast}
-              onOpenStats={() => setShowStatsModal(true)}
-            />
-          </section>
-        </div>
-
-        {/* Quiet Quick Guide Bar */}
-        <div className="py-2.5 px-4 rounded-xl bg-white dark:bg-[#16181d] border border-slate-200/70 dark:border-neutral-800/70 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-neutral-400">
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="flex items-center gap-1.5 font-mono">
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-[10px] text-slate-700 dark:text-neutral-300">
-                Ctrl+V
-              </kbd>
-              <span>anywhere auto-pastes</span>
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="flex items-center gap-1.5 font-mono">
-              <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-[10px] text-slate-700 dark:text-neutral-300">
-                Ctrl+C
-              </kbd>
-              <span>auto-copies clean formatted</span>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 text-slate-500 dark:text-neutral-400">
-            <span>100% Client-side · Private</span>
-            <span aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => setShowShortcutsModal(true)}
-              className="hover:text-slate-800 dark:hover:text-neutral-200 underline cursor-pointer"
-            >
-              Shortcuts
-            </button>
-          </div>
-        </div>
-
-        {/* Concise Overview & Attribution */}
-        <section
-          aria-label="About PasteMagic"
-          className="pt-2 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-500 dark:text-neutral-400"
-        >
-          <div className="p-3.5 rounded-xl bg-white/70 dark:bg-[#16181d]/70 border border-slate-200/60 dark:border-neutral-800/60">
-            <h2 className="font-medium text-slate-800 dark:text-neutral-200 mb-1">
-              Keep structure, strip clutter
-            </h2>
-            <p className="leading-relaxed">
-              Preserve bold, italics, underline, lists, headings, tables, and links while removing custom fonts, colors, background highlights, and Word XML.
-            </p>
-          </div>
-          <div className="p-3.5 rounded-xl bg-white/70 dark:bg-[#16181d]/70 border border-slate-200/60 dark:border-neutral-800/60">
-            <h2 className="font-medium text-slate-800 dark:text-neutral-200 mb-1">
-              Clean links &amp; zero tracking
-            </h2>
-            <p className="leading-relaxed">
-              Automatically removes marketing parameters like <code className="font-mono text-[11px]">utm_*</code>, <code className="font-mono text-[11px]">fbclid</code>, and <code className="font-mono text-[11px]">gclid</code>, and normalizes smart quotes locally in your browser.
-            </p>
-          </div>
-          <div className="p-3.5 rounded-xl bg-white/70 dark:bg-[#16181d]/70 border border-slate-200/60 dark:border-neutral-800/60">
-            <h2 className="font-medium text-slate-800 dark:text-neutral-200 mb-1">
-              Ready for Docs, Word &amp; Notion
-            </h2>
-            <p className="leading-relaxed">
-              Copies multi-format rich text and plain text simultaneously, plus instant exports to GitHub-Flavored Markdown, clean semantic HTML, and plain text.
-            </p>
-          </div>
-        </section>
+        {/* SEO / AEO / GEO Page Sections & Specialized Cleaners Directory */}
+        <PageSections
+          page={activePage}
+          currentPath={currentPath}
+          onNavigate={handleNavigate}
+          onLoadSample={handleLoadSample}
+        />
       </main>
 
       {/* Footer with Owner Attribution */}
       <footer className="border-t border-slate-200/80 dark:border-neutral-800/80 bg-white/60 dark:bg-[#111318]/60 py-4 px-4 sm:px-6 text-xs text-slate-500 dark:text-neutral-400">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <p>
-            Built by{' '}
+            Built &amp; owned by{' '}
             <a
-              href="https://triamorphsystems.com/"
+              href={OWNER_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-slate-800 dark:text-neutral-200 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2 transition-colors"
             >
-              Tria Morph Systems
+              {OWNER_NAME}
             </a>
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <a
-              href="https://triamorphsystems.com/"
+              href={OWNER_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors"
@@ -392,7 +437,29 @@ export const App: React.FC = () => {
             </a>
             <span aria-hidden="true">·</span>
             <a
-              href="https://github.com/triamorphsystems/pastemagic"
+              href="/faq"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigate('/faq');
+              }}
+              className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors"
+            >
+              FAQ
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="/about"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigate('/about');
+              }}
+              className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors"
+            >
+              About
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors"

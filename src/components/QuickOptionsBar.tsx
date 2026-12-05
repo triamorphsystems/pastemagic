@@ -35,54 +35,31 @@ export const QuickOptionsBar: React.FC<QuickOptionsBarProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-[#16181d] border border-slate-200/90 dark:border-neutral-800/90 rounded-2xl p-3 shadow-xs transition-colors">
+    <div className="bg-white dark:bg-[#1A1A1C] border border-stone-200 dark:border-neutral-800 rounded-2xl p-3 sm:px-4 transition-colors">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        {/* Core essential checkboxes */}
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <span className="text-xs font-medium text-slate-400 dark:text-neutral-500 mr-1 select-none">
+        {/* Essential toggles */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[13px] text-zinc-500 dark:text-zinc-400 mr-1 select-none">
             Keep:
           </span>
 
-          <ToolbarToggle
-            label="Bold"
-            checked={options.keepBold}
-            onChange={() => toggle('keepBold')}
-          />
-          <ToolbarToggle
-            label="Italic"
-            checked={options.keepItalic}
-            onChange={() => toggle('keepItalic')}
-          />
-          <ToolbarToggle
-            label="Underline"
-            checked={options.keepUnderline}
-            onChange={() => toggle('keepUnderline')}
-          />
-          <ToolbarToggle
-            label="Lists"
-            checked={areListsEnabled}
-            onChange={toggleLists}
-          />
-          <ToolbarToggle
-            label="Headings"
-            checked={options.keepHeadings}
-            onChange={() => toggle('keepHeadings')}
-          />
-          <ToolbarToggle
-            label="Links"
-            checked={options.keepLinks}
-            onChange={() => toggle('keepLinks')}
-          />
+          <ToolbarToggle label="Bold" checked={options.keepBold} onChange={() => toggle('keepBold')} />
+          <ToolbarToggle label="Italic" checked={options.keepItalic} onChange={() => toggle('keepItalic')} />
+          <ToolbarToggle label="Underline" checked={options.keepUnderline} onChange={() => toggle('keepUnderline')} />
+          <ToolbarToggle label="Lists" checked={areListsEnabled} onChange={toggleLists} />
+          <ToolbarToggle label="Headings" checked={options.keepHeadings} onChange={() => toggle('keepHeadings')} />
+          <ToolbarToggle label="Links" checked={options.keepLinks} onChange={() => toggle('keepLinks')} />
         </div>
 
-        {/* Right side controls */}
-        <div className="flex items-center gap-1.5">
+        {/* Right actions */}
+        <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={onReset}
-            className="flex items-center gap-1 text-xs text-slate-500 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-100 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
-            title="Reset options to default"
+            className="flex items-center gap-1.5 text-[13px] text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 px-2.5 py-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+            title="Reset formatting options"
           >
-            <RotateCcw className="w-3.5 h-3.5 stroke-[1.75]" />
+            <RotateCcw className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
             <span>Reset</span>
           </button>
 
@@ -90,14 +67,14 @@ export const QuickOptionsBar: React.FC<QuickOptionsBarProps> = ({
             type="button"
             onClick={onToggleAllRules}
             aria-expanded={showAllRules}
-            className={`flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg border transition-colors cursor-pointer ${
+            className={`flex items-center gap-1.5 text-[13px] px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
               showAllRules
-                ? 'bg-slate-900 text-white dark:bg-neutral-100 dark:text-neutral-900 border-slate-900 dark:border-neutral-100 font-medium'
-                : 'text-slate-600 dark:text-neutral-400 border-slate-200 dark:border-neutral-800 hover:bg-slate-100 dark:hover:bg-neutral-800'
+                ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 border-zinc-900 dark:border-zinc-100 font-medium'
+                : 'text-zinc-600 dark:text-zinc-300 border-stone-200 dark:border-neutral-700 hover:bg-stone-100 dark:hover:bg-neutral-800'
             }`}
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 stroke-[1.75]" aria-hidden="true" />
-            <span>{showAllRules ? 'Less rules' : 'Advanced'}</span>
+            <SlidersHorizontal className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
+            <span>{showAllRules ? 'Fewer options' : 'More options'}</span>
           </button>
         </div>
       </div>
@@ -111,33 +88,29 @@ interface ToolbarToggleProps {
   onChange: () => void;
 }
 
-const ToolbarToggle: React.FC<ToolbarToggleProps> = ({
-  label,
-  checked,
-  onChange,
-}) => {
+const ToolbarToggle: React.FC<ToolbarToggleProps> = ({ label, checked, onChange }) => {
   return (
     <button
       type="button"
       role="checkbox"
       aria-checked={checked}
       onClick={onChange}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer select-none ${
+      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-[13px] border transition-colors cursor-pointer select-none ${
         checked
-          ? 'bg-indigo-50/80 text-indigo-900 border-indigo-200/90 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-800/80 shadow-2xs'
-          : 'bg-transparent text-slate-500 dark:text-neutral-400 border-slate-200/70 dark:border-neutral-800 hover:border-slate-300 dark:hover:border-neutral-700 hover:text-slate-800 dark:hover:text-neutral-200'
+          ? 'bg-indigo-50/70 text-indigo-950 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-200 dark:border-indigo-800/80 font-medium'
+          : 'bg-transparent text-zinc-600 dark:text-zinc-400 border-stone-200 dark:border-neutral-800 hover:border-stone-300 dark:hover:border-neutral-700 hover:text-zinc-900 dark:hover:text-zinc-200'
       }`}
     >
-      <div
+      <span
         aria-hidden="true"
-        className={`w-3.5 h-3.5 rounded flex items-center justify-center transition-colors ${
+        className={`w-4 h-4 rounded flex items-center justify-center transition-colors ${
           checked
-            ? 'bg-indigo-600 text-white dark:bg-indigo-500'
-            : 'border border-slate-300 dark:border-neutral-600'
+            ? 'bg-indigo-700 text-white dark:bg-indigo-500'
+            : 'border border-stone-300 dark:border-neutral-600'
         }`}
       >
-        {checked && <Check className="w-2.5 h-2.5 stroke-[3]" />}
-      </div>
+        {checked && <Check className="w-3 h-3 stroke-[2]" />}
+      </span>
       <span>{label}</span>
     </button>
   );

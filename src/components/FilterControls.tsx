@@ -24,320 +24,318 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
   };
 
   return (
-    <div className="bg-neutral-50 dark:bg-[#111112] border-b border-neutral-200/80 dark:border-neutral-800/80 p-4 sm:p-6 transition-colors">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h2 className="text-xs font-medium text-neutral-900 dark:text-neutral-100">
-              Sanitization rules
-            </h2>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-              Select elements to preserve. Preview updates live.
-            </p>
+    <div className="bg-white dark:bg-[#1A1A1C] border border-stone-200 dark:border-neutral-800 rounded-2xl p-4 sm:p-5 transition-colors">
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <h2 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+            Detailed formatting options
+          </h2>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+            Fine-tune what stays and what gets cleaned up
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onReset}
+          className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 cursor-pointer px-2.5 py-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800 transition-colors"
+        >
+          <RotateCcw className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
+          <span>Reset defaults</span>
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* Text styling */}
+        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
+          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+            Text styling
+          </h3>
+          <div className="space-y-3">
+            <ToggleItem
+              label="Keep bold"
+              description="Preserves bold words and phrases"
+              checked={options.keepBold}
+              onChange={(c) => updateOption('keepBold', c)}
+            />
+            <ToggleItem
+              label="Keep italic"
+              description="Preserves italicized text"
+              checked={options.keepItalic}
+              onChange={(c) => updateOption('keepItalic', c)}
+            />
+            <ToggleItem
+              label="Keep underline"
+              description="Preserves underlined words"
+              checked={options.keepUnderline}
+              onChange={(c) => updateOption('keepUnderline', c)}
+            />
+            <ToggleItem
+              label="Keep strikethrough"
+              description="Preserves crossed-out text"
+              checked={options.keepStrikethrough}
+              onChange={(c) => updateOption('keepStrikethrough', c)}
+            />
+            <ToggleItem
+              label="Keep sub and superscripts"
+              description="Preserves footnotes and formulas"
+              checked={options.keepSubSuper}
+              onChange={(c) => updateOption('keepSubSuper', c)}
+            />
+            <ToggleItem
+              label="Keep inline code"
+              description="Preserves technical text formatting"
+              checked={options.keepInlineCode}
+              onChange={(c) => updateOption('keepInlineCode', c)}
+            />
           </div>
-          <button
-            type="button"
-            onClick={onReset}
-            className="flex items-center gap-1.5 text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 cursor-pointer px-2 py-1 rounded-md hover:bg-neutral-200/60 dark:hover:bg-neutral-800 transition-colors"
-          >
-            <RotateCcw className="w-3 h-3 stroke-[1.75]" aria-hidden="true" />
-            <span>Reset to default</span>
-          </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          {/* Section 1: Emphasis */}
-          <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
-              Inline emphasis
-            </h3>
-            <div className="space-y-2">
-              <ToggleItem
-                label="Keep bold"
-                description="Preserves bold text"
-                checked={options.keepBold}
-                onChange={(c) => updateOption('keepBold', c)}
-              />
-              <ToggleItem
-                label="Keep italic"
-                description="Preserves italics"
-                checked={options.keepItalic}
-                onChange={(c) => updateOption('keepItalic', c)}
-              />
-              <ToggleItem
-                label="Keep underline"
-                description="Preserves underlined text"
-                checked={options.keepUnderline}
-                onChange={(c) => updateOption('keepUnderline', c)}
-              />
-              <ToggleItem
-                label="Keep strikethrough"
-                description="Preserves deleted / crossed text"
-                checked={options.keepStrikethrough}
-                onChange={(c) => updateOption('keepStrikethrough', c)}
-              />
-              <ToggleItem
-                label="Keep sub and superscripts"
-                description="Preserves mathematical indices"
-                checked={options.keepSubSuper}
-                onChange={(c) => updateOption('keepSubSuper', c)}
-              />
-              <ToggleItem
-                label="Keep inline code"
-                description="Preserves code snippets"
-                checked={options.keepInlineCode}
-                onChange={(c) => updateOption('keepInlineCode', c)}
-              />
-            </div>
-          </div>
-
-          {/* Section 2: Structure */}
-          <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
-              Structure and headings
-            </h3>
-            <div className="space-y-2">
-              <ToggleItem
-                label="Keep headings (H1-H6)"
-                description="Keep headers as heading tags"
-                checked={options.keepHeadings}
-                onChange={(c) => updateOption('keepHeadings', c)}
-              />
-              {!options.keepHeadings && (
-                <div className="ml-5 pl-2 border-l border-neutral-200 dark:border-neutral-700 space-y-1.5 py-1">
-                  <span className="text-[11px] text-neutral-400">
-                    When stripped:
-                  </span>
-                  <div className="flex gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => updateOption('headingHandling', 'flatten_to_bold')}
-                      className={`text-xs px-2 py-0.5 rounded ${
-                        options.headingHandling === 'flatten_to_bold'
-                          ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 font-medium'
-                          : 'text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800'
-                      }`}
-                    >
-                      Turn into bold
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => updateOption('headingHandling', 'flatten_to_p')}
-                      className={`text-xs px-2 py-0.5 rounded ${
-                        options.headingHandling === 'flatten_to_p'
-                          ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 font-medium'
-                          : 'text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800'
-                      }`}
-                    >
-                      Turn into paragraph
-                    </button>
-                  </div>
+        {/* Headings & structure */}
+        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
+          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+            Headings and structure
+          </h3>
+          <div className="space-y-3">
+            <ToggleItem
+              label="Keep headings"
+              description="Preserves section titles and sizes"
+              checked={options.keepHeadings}
+              onChange={(c) => updateOption('keepHeadings', c)}
+            />
+            {!options.keepHeadings && (
+              <div className="ml-2 pl-3 border-l border-stone-200 dark:border-neutral-700 space-y-1.5 py-1">
+                <span className="text-xs text-zinc-500">
+                  When headings are turned off:
+                </span>
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => updateOption('headingHandling', 'flatten_to_bold')}
+                    className={`text-xs px-2.5 py-1 rounded-md cursor-pointer ${
+                      options.headingHandling === 'flatten_to_bold'
+                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium'
+                        : 'text-zinc-600 dark:text-zinc-400 bg-stone-200/60 dark:bg-neutral-800'
+                    }`}
+                  >
+                    Make bold
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateOption('headingHandling', 'flatten_to_p')}
+                    className={`text-xs px-2.5 py-1 rounded-md cursor-pointer ${
+                      options.headingHandling === 'flatten_to_p'
+                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium'
+                        : 'text-zinc-600 dark:text-zinc-400 bg-stone-200/60 dark:bg-neutral-800'
+                    }`}
+                  >
+                    Plain paragraph
+                  </button>
                 </div>
-              )}
-              <ToggleItem
-                label="Keep blockquotes"
-                description="Preserve quote blocks"
-                checked={options.keepBlockquotes}
-                onChange={(c) => updateOption('keepBlockquotes', c)}
-              />
-              <ToggleItem
-                label="Keep code blocks"
-                description="Preserve multi-line code boxes"
-                checked={options.keepCodeBlocks}
-                onChange={(c) => updateOption('keepCodeBlocks', c)}
-              />
-              <ToggleItem
-                label="Keep divider lines"
-                description="Preserve horizontal rules"
-                checked={options.keepHorizontalRules}
-                onChange={(c) => updateOption('keepHorizontalRules', c)}
-              />
-            </div>
+              </div>
+            )}
+            <ToggleItem
+              label="Keep quote blocks"
+              description="Preserves indented quotes"
+              checked={options.keepBlockquotes}
+              onChange={(c) => updateOption('keepBlockquotes', c)}
+            />
+            <ToggleItem
+              label="Keep code blocks"
+              description="Preserves multi-line code boxes"
+              checked={options.keepCodeBlocks}
+              onChange={(c) => updateOption('keepCodeBlocks', c)}
+            />
+            <ToggleItem
+              label="Keep divider lines"
+              description="Preserves horizontal separator lines"
+              checked={options.keepHorizontalRules}
+              onChange={(c) => updateOption('keepHorizontalRules', c)}
+            />
           </div>
+        </div>
 
-          {/* Section 3: Lists & Tables */}
-          <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
-              Lists and tables
-            </h3>
-            <div className="space-y-2">
-              <ToggleItem
-                label="Keep bullet lists"
-                description="Preserve bulleted list hierarchy"
-                checked={options.keepUnorderedLists}
-                onChange={(c) => updateOption('keepUnorderedLists', c)}
-              />
-              <ToggleItem
-                label="Keep numbered lists"
-                description="Preserve numbered step lists"
-                checked={options.keepOrderedLists}
-                onChange={(c) => updateOption('keepOrderedLists', c)}
-              />
-              <ToggleItem
-                label="Keep tables"
-                description="Preserve table structures"
-                checked={options.keepTables}
-                onChange={(c) => updateOption('keepTables', c)}
-              />
-              {options.keepTables && (
-                <div className="ml-5 pl-2 border-l border-neutral-200 dark:border-neutral-700 space-y-1.5 py-1">
-                  <span className="text-[11px] text-neutral-400">
-                    Table format:
-                  </span>
-                  <div className="flex gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => updateOption('tableHandling', 'clean_table')}
-                      className={`text-xs px-2 py-0.5 rounded ${
-                        options.tableHandling === 'clean_table'
-                          ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 font-medium'
-                          : 'text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800'
-                      }`}
-                    >
-                      Clean table
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => updateOption('tableHandling', 'flatten_to_text')}
-                      className={`text-xs px-2 py-0.5 rounded ${
-                        options.tableHandling === 'flatten_to_text'
-                          ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 font-medium'
-                          : 'text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800'
-                      }`}
-                    >
-                      Flatten to text
-                    </button>
-                  </div>
+        {/* Lists & tables */}
+        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
+          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+            Lists and tables
+          </h3>
+          <div className="space-y-3">
+            <ToggleItem
+              label="Keep bullet lists"
+              description="Preserves bulleted points"
+              checked={options.keepUnorderedLists}
+              onChange={(c) => updateOption('keepUnorderedLists', c)}
+            />
+            <ToggleItem
+              label="Keep numbered lists"
+              description="Preserves numbered steps"
+              checked={options.keepOrderedLists}
+              onChange={(c) => updateOption('keepOrderedLists', c)}
+            />
+            <ToggleItem
+              label="Keep tables"
+              description="Preserves rows and columns"
+              checked={options.keepTables}
+              onChange={(c) => updateOption('keepTables', c)}
+            />
+            {options.keepTables && (
+              <div className="ml-2 pl-3 border-l border-stone-200 dark:border-neutral-700 space-y-1.5 py-1">
+                <span className="text-xs text-zinc-500">
+                  Table style:
+                </span>
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => updateOption('tableHandling', 'clean_table')}
+                    className={`text-xs px-2.5 py-1 rounded-md cursor-pointer ${
+                      options.tableHandling === 'clean_table'
+                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium'
+                        : 'text-zinc-600 dark:text-zinc-400 bg-stone-200/60 dark:bg-neutral-800'
+                    }`}
+                  >
+                    Clean table
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateOption('tableHandling', 'flatten_to_text')}
+                    className={`text-xs px-2.5 py-1 rounded-md cursor-pointer ${
+                      options.tableHandling === 'flatten_to_text'
+                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium'
+                        : 'text-zinc-600 dark:text-zinc-400 bg-stone-200/60 dark:bg-neutral-800'
+                    }`}
+                  >
+                    Convert to text
+                  </button>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
+        </div>
 
-          {/* Section 4: Links */}
-          <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
-              Links and media
-            </h3>
-            <div className="space-y-2">
-              <ToggleItem
-                label="Keep hyperlinks"
-                description="Preserve links (keeps text if off)"
-                checked={options.keepLinks}
-                onChange={(c) => updateOption('keepLinks', c)}
-              />
-              <ToggleItem
-                label="Strip tracking queries"
-                description="Removes utm_*, fbclid, gclid"
-                checked={options.stripTrackingParams}
-                onChange={(c) => updateOption('stripTrackingParams', c)}
-              />
-              <ToggleItem
-                label="Open links in new tab"
-                description="Adds target='_blank'"
-                checked={options.openLinksInNewTab}
-                onChange={(c) => updateOption('openLinksInNewTab', c)}
-              />
-              <ToggleItem
-                label="Keep images"
-                description="Preserves embedded images"
-                checked={options.keepImages}
-                onChange={(c) => updateOption('keepImages', c)}
-              />
-            </div>
+        {/* Links & images */}
+        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
+          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+            Links and images
+          </h3>
+          <div className="space-y-3">
+            <ToggleItem
+              label="Keep clickable links"
+              description="Keeps hyperlinks (turns into plain text if off)"
+              checked={options.keepLinks}
+              onChange={(c) => updateOption('keepLinks', c)}
+            />
+            <ToggleItem
+              label="Remove link tracking codes"
+              description="Clears ad and marketing trackers from URLs"
+              checked={options.stripTrackingParams}
+              onChange={(c) => updateOption('stripTrackingParams', c)}
+            />
+            <ToggleItem
+              label="Open links in a new tab"
+              description="Makes pasted links open separately"
+              checked={options.openLinksInNewTab}
+              onChange={(c) => updateOption('openLinksInNewTab', c)}
+            />
+            <ToggleItem
+              label="Keep images"
+              description="Preserves embedded pictures"
+              checked={options.keepImages}
+              onChange={(c) => updateOption('keepImages', c)}
+            />
           </div>
+        </div>
 
-          {/* Section 5: Styles & CSS */}
-          <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
-              Inline styles and fonts
-            </h3>
-            <div className="space-y-2">
-              <ToggleItem
-                label="Strip all inline styles"
-                description="Removes entire style attribute"
-                checked={options.stripInlineStyles}
-                onChange={(c) => updateOption('stripInlineStyles', c)}
-              />
-              {!options.stripInlineStyles && (
-                <div className="ml-4 space-y-2 pt-1 border-t border-neutral-100 dark:border-neutral-800">
-                  <ToggleItem
-                    label="Strip font families"
-                    description="Removes custom fonts"
-                    checked={options.stripFontFamily}
-                    onChange={(c) => updateOption('stripFontFamily', c)}
-                  />
-                  <ToggleItem
-                    label="Strip font sizes"
-                    description="Removes custom sizes"
-                    checked={options.stripFontSize}
-                    onChange={(c) => updateOption('stripFontSize', c)}
-                  />
-                  <ToggleItem
-                    label="Strip text colors"
-                    description="Resets font colors"
-                    checked={options.stripTextColor}
-                    onChange={(c) => updateOption('stripTextColor', c)}
-                  />
-                  <ToggleItem
-                    label="Strip background colors"
-                    description="Removes highlights"
-                    checked={options.stripBackgroundColor}
-                    onChange={(c) => updateOption('stripBackgroundColor', c)}
-                  />
-                </div>
-              )}
-              <ToggleItem
-                label="Strip classes and IDs"
-                description="Removes class and id attributes"
-                checked={options.stripClassesAndIds}
-                onChange={(c) => updateOption('stripClassesAndIds', c)}
-              />
-            </div>
+        {/* Fonts & colors */}
+        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
+          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+            Fonts and colors
+          </h3>
+          <div className="space-y-3">
+            <ToggleItem
+              label="Remove all custom styling"
+              description="Strips fonts, sizes, colors, and highlights"
+              checked={options.stripInlineStyles}
+              onChange={(c) => updateOption('stripInlineStyles', c)}
+            />
+            {!options.stripInlineStyles && (
+              <div className="ml-3 space-y-2.5 pt-2 border-t border-stone-200 dark:border-neutral-800">
+                <ToggleItem
+                  label="Remove custom fonts"
+                  description="Clears Arial, Times New Roman, etc."
+                  checked={options.stripFontFamily}
+                  onChange={(c) => updateOption('stripFontFamily', c)}
+                />
+                <ToggleItem
+                  label="Remove font sizes"
+                  description="Resets oversized or tiny text"
+                  checked={options.stripFontSize}
+                  onChange={(c) => updateOption('stripFontSize', c)}
+                />
+                <ToggleItem
+                  label="Remove text colors"
+                  description="Resets colored text to default"
+                  checked={options.stripTextColor}
+                  onChange={(c) => updateOption('stripTextColor', c)}
+                />
+                <ToggleItem
+                  label="Remove highlight colors"
+                  description="Clears background color fills"
+                  checked={options.stripBackgroundColor}
+                  onChange={(c) => updateOption('stripBackgroundColor', c)}
+                />
+              </div>
+            )}
+            <ToggleItem
+              label="Remove hidden website tags"
+              description="Strips layout tags left by web pages"
+              checked={options.stripClassesAndIds}
+              onChange={(c) => updateOption('stripClassesAndIds', c)}
+            />
           </div>
+        </div>
 
-          {/* Section 6: Cleanup */}
-          <div className="bg-white dark:bg-[#19191b] rounded-xl p-3.5 border border-neutral-200/80 dark:border-neutral-800">
-            <h3 className="text-xs font-medium text-neutral-800 dark:text-neutral-200 mb-3">
-              Whitespace and cleanup
-            </h3>
-            <div className="space-y-2">
-              <ToggleItem
-                label="Straighten smart quotes"
-                description="Converts curly quotes to straight quotes"
-                checked={options.straightenQuotes}
-                onChange={(c) => updateOption('straightenQuotes', c)}
-              />
-              <ToggleItem
-                label="Remove zero-width spaces"
-                description="Deletes invisible Unicode characters"
-                checked={options.removeZeroWidthChars}
-                onChange={(c) => updateOption('removeZeroWidthChars', c)}
-              />
-              <ToggleItem
-                label="Normalize non-breaking spaces"
-                description="Converts &nbsp; to standard spaces"
-                checked={options.normalizeNonBreakingSpaces}
-                onChange={(c) => updateOption('normalizeNonBreakingSpaces', c)}
-              />
-              <ToggleItem
-                label="Collapse blank lines"
-                description="Caps consecutive blank lines to one"
-                checked={options.collapseBlankLines}
-                onChange={(c) => updateOption('collapseBlankLines', c)}
-              />
-              <ToggleItem
-                label="Remove empty tags"
-                description="Prunes empty spans, bold and paragraphs"
-                checked={options.removeEmptyTags}
-                onChange={(c) => updateOption('removeEmptyTags', c)}
-              />
-              <ToggleItem
-                label="Strip Word artifacts"
-                description="Removes MsoNormal and XML tags"
-                checked={options.stripWordDocsArtifacts}
-                onChange={(c) => updateOption('stripWordDocsArtifacts', c)}
-              />
-            </div>
+        {/* Spacing & cleanup */}
+        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
+          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+            Spacing and cleanup
+          </h3>
+          <div className="space-y-3">
+            <ToggleItem
+              label="Fix curly quotation marks"
+              description="Converts curly quotes into standard quotes"
+              checked={options.straightenQuotes}
+              onChange={(c) => updateOption('straightenQuotes', c)}
+            />
+            <ToggleItem
+              label="Remove invisible characters"
+              description="Clears hidden gaps copied from editors"
+              checked={options.removeZeroWidthChars}
+              onChange={(c) => updateOption('removeZeroWidthChars', c)}
+            />
+            <ToggleItem
+              label="Fix sticky spaces"
+              description="Turns non-breaking spaces into normal spaces"
+              checked={options.normalizeNonBreakingSpaces}
+              onChange={(c) => updateOption('normalizeNonBreakingSpaces', c)}
+            />
+            <ToggleItem
+              label="Remove extra blank lines"
+              description="Keeps at most one empty line between paragraphs"
+              checked={options.collapseBlankLines}
+              onChange={(c) => updateOption('collapseBlankLines', c)}
+            />
+            <ToggleItem
+              label="Remove empty formatting"
+              description="Deletes leftover empty blocks"
+              checked={options.removeEmptyTags}
+              onChange={(c) => updateOption('removeEmptyTags', c)}
+            />
+            <ToggleItem
+              label="Clean Microsoft Word clutter"
+              description="Removes hidden Office tags and wrappers"
+              checked={options.stripWordDocsArtifacts}
+              onChange={(c) => updateOption('stripWordDocsArtifacts', c)}
+            />
           </div>
         </div>
       </div>
@@ -361,10 +359,10 @@ const ToggleItem: React.FC<ToggleItemProps> = ({
   return (
     <label className="flex items-start justify-between gap-3 cursor-pointer group select-none">
       <div className="flex-1">
-        <span className="text-xs font-normal text-neutral-800 dark:text-neutral-200 group-hover:text-neutral-900 dark:group-hover:text-white transition-colors">
+        <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200 group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">
           {label}
         </span>
-        <p className="text-[11px] text-neutral-400 dark:text-neutral-500 leading-tight">
+        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug mt-0.5">
           {description}
         </p>
       </div>
@@ -379,14 +377,12 @@ const ToggleItem: React.FC<ToggleItemProps> = ({
           onChange(!checked);
         }}
         className={`w-8 h-4.5 rounded-full transition-colors relative shrink-0 p-0.5 mt-0.5 cursor-pointer ${
-          checked ? 'bg-neutral-900 dark:bg-neutral-100' : 'bg-neutral-300 dark:bg-neutral-700'
+          checked ? 'bg-indigo-700 dark:bg-indigo-500' : 'bg-stone-300 dark:bg-neutral-700'
         }`}
       >
         <div
-          className={`w-3.5 h-3.5 rounded-full transition-transform ${
-            checked
-              ? 'translate-x-3.5 bg-white dark:bg-neutral-900'
-              : 'translate-x-0 bg-white dark:bg-neutral-400'
+          className={`w-3.5 h-3.5 rounded-full transition-transform bg-white ${
+            checked ? 'translate-x-3.5' : 'translate-x-0'
           }`}
         />
       </button>

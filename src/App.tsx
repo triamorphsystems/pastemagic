@@ -27,6 +27,12 @@ interface AppProps {
   initialPath?: string;
 }
 
+function getInitialSampleHtml(path: RoutePath): string {
+  const sampleId = PAGES[path].preloadedSampleId;
+  if (!sampleId) return '';
+  return SAMPLES.find((s) => s.id === sampleId)?.html || '';
+}
+
 export const App: React.FC<AppProps> = ({ initialPath }) => {
   // Route state (SSR-safe)
   const [currentPath, setCurrentPath] = useState<RoutePath>(() => {
@@ -60,10 +66,17 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
     }
   }, [darkMode]);
 
-  // Listen for browser back/forward navigation & sync meta tags on SPA transitions
+  // Core filter options & preloaded input per page
+  const [filterOptions, setFilterOptions] = useState<FilterOptions>(DEFAULT_FILTER_OPTIONS);
+  const [showCustomFilters, setShowCustomFilters] = useState<boolean>(false);
+  const [rawInput, setRawInput] = useState<string>(() => getInitialSampleHtml(currentPath));
+
+  // Browser back/forward & document metadata sync
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname));
+      const next = normalizePath(window.location.pathname);
+      setCurrentPath(next);
+      setRawInput(getInitialSampleHtml(next));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -82,17 +95,11 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
       window.history.pushState({}, '', path);
     }
     setCurrentPath(path);
+    setRawInput(getInitialSampleHtml(path));
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, []);
-
-  // Core filter options
-  const [filterOptions, setFilterOptions] = useState<FilterOptions>(DEFAULT_FILTER_OPTIONS);
-  const [showCustomFilters, setShowCustomFilters] = useState<boolean>(false);
-
-  // Raw input & sanitization
-  const [rawInput, setRawInput] = useState<string>('');
 
   // History state (SSR-safe initialization, load on mount)
   const [history, setHistory] = useState<HistoryItem[]>([]);
@@ -152,42 +159,37 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
     return () => clearTimeout(timer);
   }, [rawInput, sanitized.cleanText]);
 
-  // Handle custom filter change
   const handleCustomFilterChange = (newOptions: FilterOptions) => {
     setFilterOptions(newOptions);
   };
 
-  // Reset filters
   const handleResetFilters = () => {
     setFilterOptions(DEFAULT_FILTER_OPTIONS);
-    showToast('Reset to default options', 'info');
+    showToast('Options reset to default', 'info');
   };
 
-  // Load sample content
   const handleLoadSample = (sampleId: string) => {
     const sample = SAMPLES.find((s) => s.id === sampleId);
     if (sample) {
       setRawInput(sample.html);
-      showToast(`Loaded ${sample.title}`, 'info');
+      showToast('Example loaded', 'info');
     }
   };
 
-  // Clear all
   const handleClear = () => {
     setRawInput('');
-    showToast('Cleared input', 'info');
+    showToast('Cleared', 'info');
   };
 
-  // History Actions
   const handleSelectHistoryItem = (item: HistoryItem) => {
     setRawInput(item.html);
-    showToast('Restored clip', 'info');
+    showToast('Restored from recent pastes', 'info');
   };
 
   const handleClearHistory = () => {
     setHistory([]);
     localStorage.removeItem('pastemagic_history');
-    showToast('History cleared', 'info');
+    showToast('Recent pastes cleared', 'info');
   };
 
   const handleDeleteHistoryItem = (id: string) => {
@@ -196,7 +198,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
     localStorage.setItem('pastemagic_history', JSON.stringify(updated));
   };
 
-  // AUTO INSERT & AUTO COPY: Global Window Listeners
+  // Global Auto-Paste
   useEffect(() => {
     const handleGlobalPaste = (e: ClipboardEvent) => {
       const activeTag = (document.activeElement?.tagName || '').toLowerCase();
@@ -211,7 +213,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
       if (content.trim()) {
         e.preventDefault();
         setRawInput(content);
-        showToast('Pasted & cleaned automatically', 'info');
+        showToast('Pasted and cleaned', 'info');
       }
     };
 
@@ -231,20 +233,18 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
 
       const isModifier = e.ctrlKey || e.metaKey;
 
-      // Auto-Copy on Ctrl+C / Cmd+C (when no text is selected on screen)
       if (isModifier && e.key.toLowerCase() === 'c') {
         const selection = window.getSelection()?.toString().trim();
         if (!selection && sanitized.cleanHtml.trim()) {
           e.preventDefault();
           const ok = await copyRichText(sanitized.cleanHtml, sanitized.cleanText);
           if (ok) {
-            showToast('Cleaned content copied (Ctrl+C)', 'info');
+            showToast('Cleaned text copied', 'info');
           }
           return;
         }
       }
 
-      // Fallback Auto-Paste trigger on Ctrl+V if paste event wasn't captured
       if (isModifier && e.key.toLowerCase() === 'v') {
         const activeTag = (document.activeElement?.tagName || '').toLowerCase();
         if (activeTag !== 'input' && activeTag !== 'textarea') {
@@ -254,7 +254,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
               const content = clip.html.trim() ? clip.html : clip.text;
               if (content !== rawInput) {
                 setRawInput(content);
-                showToast('Pasted & cleaned automatically', 'info');
+                showToast('Pasted and cleaned', 'info');
               }
             }
           } catch {
@@ -263,19 +263,17 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
         }
       }
 
-      // Ctrl+Enter: Explicit Copy Formatted
       if (isModifier && e.key === 'Enter') {
         e.preventDefault();
         if (sanitized.cleanHtml.trim()) {
           const ok = await copyRichText(sanitized.cleanHtml, sanitized.cleanText);
           if (ok) {
-            showToast('Copied formatted text', 'info');
+            showToast('Copied clean formatted text', 'info');
           }
         }
         return;
       }
 
-      // Alt shortcuts
       if (e.altKey) {
         if (e.key.toLowerCase() === 'm') {
           e.preventDefault();
@@ -287,7 +285,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
           e.preventDefault();
           if (sanitized.cleanHtml.trim()) {
             await copyPlainText(sanitized.cleanHtml);
-            showToast('Copied HTML', 'info');
+            showToast('Copied code', 'info');
           }
         } else if (e.key.toLowerCase() === 't') {
           e.preventDefault();
@@ -307,28 +305,35 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
   }, [sanitized, rawInput, showToast]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] dark:bg-[#0e1117] text-slate-900 dark:text-neutral-100 transition-colors font-sans antialiased">
-      {/* Top Navigation */}
+    <div className="min-h-screen flex flex-col bg-[#F7F6F3] dark:bg-[#121213] text-zinc-900 dark:text-zinc-100 transition-colors font-sans antialiased">
+      {/* Calm Header */}
       <Navbar
         darkMode={darkMode}
         setDarkMode={setDarkMode}
         onOpenHistory={() => setShowHistoryDrawer(true)}
         onOpenShortcuts={() => setShowShortcutsModal(true)}
         historyCount={history.length}
-        title={activePage.h1}
-        subtitle={activePage.subtitle}
         currentPath={currentPath}
         onNavigate={handleNavigate}
       />
 
-      {/* Main Workspace & Content */}
+      {/* Main Content */}
       <main
-        aria-label="Clipboard sanitizer workspace"
-        className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-3.5"
+        aria-label="PasteMagic workspace"
+        className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-4"
       >
+        {/* Clear human page title */}
+        <div className="space-y-1">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+            {activePage.headline}
+          </h1>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+            {activePage.subtitle}
+          </p>
+        </div>
+
         {activePage.showWorkspace && (
           <>
-            {/* Core essential checkboxes on top of the box */}
             <QuickOptionsBar
               options={filterOptions}
               onChange={handleCustomFilterChange}
@@ -337,7 +342,6 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
               onToggleAllRules={() => setShowCustomFilters((prev) => !prev)}
             />
 
-            {/* Detailed Granular Filter Controls (if expanded) */}
             {showCustomFilters && (
               <FilterControls
                 options={filterOptions}
@@ -346,10 +350,8 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
               />
             )}
 
-            {/* Dual Pane Layout: Input on left, Clean Output on right */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch flex-1">
-              {/* Left: Raw Input Dropzone */}
-              <section aria-label="Raw clipboard input" className="h-full">
+              <section aria-label="Original text" className="h-full">
                 <InputPane
                   rawInput={rawInput}
                   onInputChange={setRawInput}
@@ -359,8 +361,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
                 />
               </section>
 
-              {/* Right: Sanitized Live Output */}
-              <section aria-label="Cleaned clipboard output" className="h-full">
+              <section aria-label="Cleaned text" className="h-full">
                 <OutputPane
                   sanitized={sanitized}
                   onShowToast={showToast}
@@ -370,50 +371,29 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
               </section>
             </div>
 
-            {/* Quiet Quick Guide Bar */}
-            <div className="py-2.5 px-4 rounded-xl bg-white dark:bg-[#16181d] border border-slate-200/70 dark:border-neutral-800/70 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-neutral-400">
-              <div className="flex flex-wrap items-center gap-4">
-                <span className="flex items-center gap-1.5 font-mono">
-                  <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-[10px] text-slate-700 dark:text-neutral-300">
-                    Ctrl+V
-                  </kbd>
-                  <span>anywhere auto-pastes</span>
-                </span>
-                <span aria-hidden="true">·</span>
-                <span className="flex items-center gap-1.5 font-mono">
-                  <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-[10px] text-slate-700 dark:text-neutral-300">
-                    Ctrl+C
-                  </kbd>
-                  <span>auto-copies clean formatted</span>
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3 text-slate-500 dark:text-neutral-400">
-                <span>100% Client-side · Private</span>
-                <span aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  onClick={() => setShowShortcutsModal(true)}
-                  className="hover:text-slate-800 dark:hover:text-neutral-200 underline cursor-pointer"
-                >
-                  Shortcuts
-                </button>
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 px-1">
+              <span>Private by design — everything cleans directly in your browser.</span>
+              <button
+                type="button"
+                onClick={() => setShowShortcutsModal(true)}
+                className="hover:text-zinc-900 dark:hover:text-zinc-200 underline underline-offset-2 cursor-pointer"
+              >
+                Keyboard shortcuts
+              </button>
             </div>
           </>
         )}
 
-        {/* SEO / AEO / GEO Page Sections & Specialized Cleaners Directory */}
+        {/* Guides, FAQ & Links */}
         <PageSections
           page={activePage}
           currentPath={currentPath}
           onNavigate={handleNavigate}
-          onLoadSample={handleLoadSample}
         />
       </main>
 
-      {/* Footer with Owner Attribution */}
-      <footer className="border-t border-slate-200/80 dark:border-neutral-800/80 bg-white/60 dark:bg-[#111318]/60 py-4 px-4 sm:px-6 text-xs text-slate-500 dark:text-neutral-400">
+      {/* Quiet Footer with Tria Morph Systems Owner Attribution */}
+      <footer className="border-t border-stone-200/80 dark:border-neutral-800/80 bg-[#F7F6F3] dark:bg-[#121213] py-5 px-4 sm:px-6 text-xs text-zinc-500 dark:text-zinc-400">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <p>
             Built &amp; owned by{' '}
@@ -421,7 +401,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
               href={OWNER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-slate-800 dark:text-neutral-200 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2 transition-colors"
+              className="font-medium text-zinc-800 dark:text-zinc-200 hover:text-indigo-700 dark:hover:text-indigo-400 underline underline-offset-2 transition-colors"
             >
               {OWNER_NAME}
             </a>
@@ -431,7 +411,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
               href={OWNER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors"
+              className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
             >
               triamorphsystems.com
             </a>
@@ -442,9 +422,9 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
                 e.preventDefault();
                 handleNavigate('/faq');
               }}
-              className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors"
+              className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
             >
-              FAQ
+              Help &amp; FAQ
             </a>
             <span aria-hidden="true">·</span>
             <a
@@ -453,7 +433,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
                 e.preventDefault();
                 handleNavigate('/about');
               }}
-              className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors"
+              className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
             >
               About
             </a>
@@ -462,22 +442,14 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors"
+              className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
             >
               GitHub
-            </a>
-            <span aria-hidden="true">·</span>
-            <a
-              href="/llms.txt"
-              className="hover:text-slate-800 dark:hover:text-neutral-200 transition-colors font-mono text-[11px]"
-            >
-              llms.txt
             </a>
           </div>
         </div>
       </footer>
 
-      {/* Modals & Trays */}
       {showStatsModal && (
         <StatsModal
           stats={sanitized.stats}
@@ -500,7 +472,6 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
         <ShortcutsModal onClose={() => setShowShortcutsModal(false)} />
       )}
 
-      {/* Toast Alert */}
       <Toast toast={toast} onDismiss={() => setToast(null)} />
     </div>
   );

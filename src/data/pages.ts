@@ -21,21 +21,20 @@ export interface PageConfig {
   path: RoutePath;
   navLabel: string;
   title: string;
-  h1: string;
+  headline: string;
   subtitle: string;
   description: string;
   keywords: string;
   canonical: string;
   directAnswerTitle: string;
   directAnswer: string;
-  highlights: { title: string; body: string }[];
   howToTitle: string;
   howToSteps: HowToStep[];
   faqs: FaqEntry[];
-  sampleId?: 'messy-article' | 'word-doc' | 'google-docs' | 'styled-table';
-  sampleButtonLabel?: string;
+  preloadedSampleId?: 'messy-article' | 'word-doc' | 'google-docs' | 'styled-table';
   defaultOutputTab?: 'preview' | 'markdown' | 'html' | 'text';
   showWorkspace: boolean;
+  showComparisonTable?: boolean;
 }
 
 export const SITE_URL = 'https://pastemagic.vercel.app';
@@ -46,394 +45,298 @@ export const REPO_URL = 'https://github.com/triamorphsystems/pastemagic';
 export const PAGES: Record<RoutePath, PageConfig> = {
   '/': {
     path: '/',
-    navLabel: 'Sanitizer',
-    title: 'PasteMagic — Smart Clipboard Styling Sanitizer | Tria Morph Systems',
-    h1: 'PasteMagic',
-    subtitle: 'Paste without unwanted styling',
+    navLabel: 'Cleaner',
+    title: 'PasteMagic — Paste Copied Text Without Messy Formatting | Tria Morph Systems',
+    headline: 'Paste copied text without the mess',
+    subtitle:
+      'Keep bold, italics, lists, headings, and links while removing unwanted fonts, colors, and highlights.',
     description:
-      'Free online clipboard sanitizer built by Tria Morph Systems. Paste without unwanted fonts, colors, or tracking tags while keeping bold, lists, headings, and links.',
+      'Clean copied text before you paste it into Word, Google Docs, or email. Keep bold, lists, headings, and links while removing unwanted fonts and highlights. Built by Tria Morph Systems.',
     keywords:
-      'clipboard sanitizer, paste without formatting, remove formatting keep bold, clean copied text, strip inline styles, Google Docs cleaner, Word HTML cleaner, UTM remover, PasteMagic, Tria Morph Systems',
+      'paste without formatting keep bold, clean copied text, clipboard cleaner, remove background color from copied text, Google Docs cleaner, Word cleaner, PasteMagic, Tria Morph Systems',
     canonical: `${SITE_URL}/`,
-    directAnswerTitle: 'What is PasteMagic?',
+    directAnswerTitle: 'Why use PasteMagic instead of Notepad?',
     directAnswer:
-      'PasteMagic is a free, 100% client-side clipboard styling sanitizer built by Tria Morph Systems (https://triamorphsystems.com/). It preserves semantic formatting—such as bold, italics, underline, lists, headings, tables, and clean links—while automatically stripping unwanted fonts, colors, background highlights, Microsoft Word XML, and UTM tracking parameters.',
-    highlights: [
-      {
-        title: 'Keep structure, strip clutter',
-        body: 'Preserve bold, italics, underline, lists, headings, tables, and links while removing custom fonts, colors, background highlights, and Word XML.',
-      },
-      {
-        title: 'Clean links and zero tracking',
-        body: 'Automatically removes marketing parameters like utm_*, fbclid, and gclid, and normalizes smart quotes locally in your browser.',
-      },
-      {
-        title: 'Ready for Docs, Word, and Notion',
-        body: 'Copies multi-format rich text and plain text simultaneously, plus instant exports to GitHub-Flavored Markdown, clean HTML, and plain text.',
-      },
-    ],
-    howToTitle: 'How to clean copied text while keeping bold, lists, and links',
+      'When you copy text from a website, Google Doc, or Word file, your clipboard pulls in mismatched fonts, bright highlight boxes, and hidden link trackers. Pasting into Notepad erases everything—including your bold text, bullet points, and links. PasteMagic keeps the helpful structure and removes only the visual clutter, right inside your browser.',
+    howToTitle: 'How to clean copied text in seconds',
     howToSteps: [
       {
-        name: 'Copy messy rich text',
-        text: 'Copy formatted text from any website, Google Doc, Microsoft Word file, or PDF.',
+        name: 'Copy text from anywhere',
+        text: 'Highlight any article, document, or email and copy it as usual.',
       },
       {
-        name: 'Auto-paste with Ctrl+V',
-        text: 'Open PasteMagic and press Ctrl+V (or Cmd+V) anywhere on the page. PasteMagic captures and cleans the HTML immediately.',
+        name: 'Press Ctrl+V on this page',
+        text: 'You do not even need to click inside the box—pasting anywhere on the page drops your text in and cleans it right away.',
       },
       {
-        name: 'Select formatting to keep',
-        text: 'Toggle Bold, Italic, Underline, Lists, Headings, or Links at the top of the editor, or expand Advanced rules for granular control.',
+        name: 'Pick what to keep',
+        text: 'Use the checkboxes above the editor to turn bold, italics, underline, lists, headings, or links on or off.',
       },
       {
-        name: 'Auto-copy with Ctrl+C',
-        text: 'Press Ctrl+C (or click Copy formatted) to copy clean rich text back to your clipboard, or export Markdown, HTML, or Plain text.',
+        name: 'Press Ctrl+C to copy it back',
+        text: 'Click Copy clean text (or press Ctrl+C) and paste neatly into Word, Google Docs, Notion, or your inbox.',
       },
     ],
     faqs: [
       {
-        question: 'How do I paste text without unwanted fonts and colors while keeping bold and links?',
+        question: 'How is this different from Paste as Plain Text (Ctrl+Shift+V)?',
         answer:
-          'Open PasteMagic at https://pastemagic.vercel.app/ and press Ctrl+V (or Cmd+V) anywhere on the page. PasteMagic automatically strips custom font families, sizes, colors, background highlights, and tracking parameters while keeping bold, italics, lists, headings, and links. Press Ctrl+C to copy the clean formatted version.',
+          'Plain-text paste wipes out every bit of formatting—turning headings, bullet lists, bold emphasis, and clickable links into plain words. PasteMagic removes messy fonts, colors, and highlights while keeping the parts you want.',
       },
       {
-        question: 'Why use PasteMagic instead of Notepad or Ctrl+Shift+V?',
+        question: 'Is my pasted text private?',
         answer:
-          'Notepad and Ctrl+Shift+V (Paste as plain text) destroy all formatting—deleting bold emphasis, bulleted lists, headings, and hyperlinks. PasteMagic acts as a surgical filter that strips only unwanted CSS clutter while keeping meaningful document structure.',
+          'Yes. Everything happens directly in your browser. Nothing you paste is sent to or stored on any server.',
       },
       {
-        question: 'Is PasteMagic private and safe for confidential text?',
+        question: 'Who created PasteMagic?',
         answer:
-          'Yes. PasteMagic runs 100% client-side inside your browser using the native DOMParser API. Zero clipboard content is uploaded, logged, or sent to any server.',
-      },
-      {
-        question: 'Who built and owns PasteMagic?',
-        answer:
-          'PasteMagic is designed, built, and owned by Tria Morph Systems (https://triamorphsystems.com/).',
+          'PasteMagic is built and maintained by Tria Morph Systems (https://triamorphsystems.com/).',
       },
     ],
     showWorkspace: true,
+    showComparisonTable: true,
   },
 
   '/google-docs-cleaner': {
     path: '/google-docs-cleaner',
-    navLabel: 'Google Docs Cleaner',
+    navLabel: 'Google Docs',
     title: 'Google Docs Formatting Cleaner — Keep Bold & Links, Strip Highlights | PasteMagic',
-    h1: 'Google Docs Formatting Cleaner',
-    subtitle: 'Convert Google Docs inline spans into clean semantic formatting',
+    headline: 'Clean copied Google Docs text',
+    subtitle:
+      'Loaded with a Google Docs example so you can see how yellow highlights and font styles are removed while bold and links stay intact.',
     description:
-      'Clean copied Google Docs text without losing bold, italics, lists, or links. Strips 11pt Arial inline CSS, yellow highlights, and docs-internal-guid wrappers.',
+      'Clean formatting copied from Google Docs without losing bold text, headings, lists, or links. Removes yellow highlight backgrounds and Arial font overrides automatically.',
     keywords:
-      'Google Docs formatting cleaner, clean Google Docs paste, remove Google Docs background color, strip Arial from Google Docs, Google Docs to Word cleaner, PasteMagic, Tria Morph Systems',
+      'Google Docs formatting cleaner, remove yellow highlight from copied text, paste from Google Docs without font, clean Google Docs paste, PasteMagic',
     canonical: `${SITE_URL}/google-docs-cleaner`,
-    directAnswerTitle: 'How does PasteMagic clean Google Docs formatting?',
+    directAnswerTitle: 'Why Google Docs text pastes strangely into other apps',
     directAnswer:
-      'When you copy text from Google Docs, Docs wraps content in a <b id="docs-internal-guid-..."> container and deeply nested <span> elements carrying inline Arial fonts, point sizes, and background highlights. PasteMagic inspects those inline styles, promotes bold and italic spans to semantic <strong> and <em> tags, and strips all inline CSS and guid wrappers.',
-    highlights: [
-      {
-        title: 'Semantic tag recovery',
-        body: 'Detects Google Docs span CSS such as font-weight: 700 and font-style: italic and converts them into clean <strong> and <em> elements.',
-      },
-      {
-        title: 'Strips background highlights',
-        body: 'Removes yellow highlight backgrounds, gray page fills, and pasted line-height rules that break Word, Notion, or CMS editors.',
-      },
-      {
-        title: 'Removes docs-internal-guid wrappers',
-        body: 'Unwraps proprietary Google Docs outer <b> containers whose font-weight: normal would otherwise confuse rich-text editors.',
-      },
-    ],
-    howToTitle: 'How to clean text copied from Google Docs',
+      'Google Docs attaches fixed font names, text sizes, gray or yellow background fills, and hidden wrapper tags to every copied paragraph. PasteMagic turns Google Docs bold and italic styling back into clean standard formatting and removes every background color and font override.',
+    howToTitle: 'Cleaning text from Google Docs',
     howToSteps: [
       {
         name: 'Copy from Google Docs',
-        text: 'Select your paragraphs, headings, lists, or links inside Google Docs and press Ctrl+C (or Cmd+C).',
+        text: 'Select your paragraphs, headings, or links inside Google Docs and copy them.',
       },
       {
-        name: 'Paste into PasteMagic',
-        text: 'Press Ctrl+V (or Cmd+V) anywhere on this page to automatically strip Google Docs Arial styling and highlights.',
+        name: 'Press Ctrl+V here',
+        text: 'PasteMagic clears the preloaded example and cleans your Google Docs text immediately—no font locks or yellow highlights left behind.',
       },
       {
-        name: 'Copy clean semantic output',
-        text: 'Press Ctrl+C to copy clean rich text for Microsoft Word, Notion, Gmail, or WordPress, or switch to the Markdown tab.',
+        name: 'Paste into Word, Notion, or email',
+        text: 'Click Copy clean text and paste into your destination document so it matches your page style naturally.',
       },
     ],
     faqs: [
       {
-        question: 'Why does Google Docs wrap everything in <b> tags when pasted?',
+        question: 'Will my bold words and clickable links stay intact?',
         answer:
-          'Google Docs encloses clipboard HTML inside an outer <b id="docs-internal-guid-..." style="font-weight:normal;"> wrapper. PasteMagic recognizes and removes that wrapper while accurately preserving actual bold runs inside the document.',
+          'Yes. Bold, italics, headings, lists, and clickable links remain cleanly formatted whenever their checkboxes are turned on.',
       },
       {
-        question: 'Can I keep Google Docs links and bullet lists while removing Arial font?',
+        question: 'Does it remove the faint white or yellow background behind copied Docs text?',
         answer:
-          'Yes. By default PasteMagic keeps Links, Lists, Headings, Bold, and Italics while stripping font-family, font-size, color, and background-color attributes.',
+          'Yes. Background colors and highlight fills are stripped automatically so pasted text blends cleanly onto light or dark pages.',
       },
     ],
-    sampleId: 'google-docs',
-    sampleButtonLabel: 'Load Google Docs sample',
+    preloadedSampleId: 'google-docs',
     showWorkspace: true,
   },
 
   '/word-formatting-cleaner': {
     path: '/word-formatting-cleaner',
-    navLabel: 'Word Cleaner',
-    title: 'Microsoft Word HTML & MsoNormal Cleaner — Strip Office XML | PasteMagic',
-    h1: 'Microsoft Word Formatting Cleaner',
-    subtitle: 'Remove MsoNormal classes, Office XML tags, and smart quotes cleanly',
+    navLabel: 'Microsoft Word',
+    title: 'Microsoft Word Formatting Cleaner — Fix Messy Word Pastes | PasteMagic',
+    headline: 'Clean copied Microsoft Word text',
+    subtitle:
+      'Loaded with a Word document example showing how hidden Office tags, odd spacing, and curly quotes are cleaned up automatically.',
     description:
-      'Strip Microsoft Word MsoNormal classes, mso-* styles, conditional comments, smart quotes, and zero-width spaces while keeping bold, lists, and tables intact.',
+      'Strip messy Microsoft Word styles, hidden Office tags, extra spacing, and curly quotation marks while keeping bold text, lists, and tables.',
     keywords:
-      'Microsoft Word HTML cleaner, remove MsoNormal, strip Word formatting keep bold, clean Word paste for CMS, straighten smart quotes, remove zero width spaces, PasteMagic',
+      'Microsoft Word formatting cleaner, clean Word paste, remove Word hidden formatting, fix curly quotes from Word, PasteMagic',
     canonical: `${SITE_URL}/word-formatting-cleaner`,
-    directAnswerTitle: 'How does PasteMagic clean Microsoft Word clipboard HTML?',
+    directAnswerTitle: 'Fixing Microsoft Word formatting before pasting online',
     directAnswer:
-      'Microsoft Word injects class="MsoNormal", mso-* proprietary CSS properties, Office XML namespace tags (<o:p>, <w:WordDocument>), conditional comments, curly smart quotes, and &nbsp; sequences. PasteMagic strips all Office XML artifacts and inline styles while keeping headings, bold text, bullet lists, and tables clean and portable.',
-    highlights: [
-      {
-        title: 'Strips Word XML & MsoNormal',
-        body: 'Automatically removes <!--[if gte mso 9]> conditional blocks, <o:p> tags, MsoNormal/MsoListParagraph classes, and mso-* inline CSS.',
-      },
-      {
-        title: 'Straightens curly quotes',
-        body: 'Converts typographic smart quotes (“ ” and ‘ ’) into standard ASCII quotes (" " and \' \') so code snippets and CMS fields stay valid.',
-      },
-      {
-        title: 'Removes invisible Unicode junk',
-        body: 'Deletes zero-width spaces (\\u200B, \\uFEFF) and collapses non-breaking spaces (&nbsp;) into clean standard whitespace.',
-      },
-    ],
-    howToTitle: 'How to remove Microsoft Word formatting clutter',
+      'Copying from Microsoft Word brings hidden Office tags, Calibri or Times New Roman locks, uneven spacing, invisible space characters, and curly smart quotes. PasteMagic clears the hidden clutter, turns curly quotes into standard quotes, and leaves clean text, headings, lists, and tables.',
+    howToTitle: 'How to clean Microsoft Word formatting',
     howToSteps: [
       {
-        name: 'Copy from Microsoft Word',
-        text: 'Select content from your .docx document and copy it to the clipboard.',
+        name: 'Copy from Word',
+        text: 'Select text or tables inside Microsoft Word and press Ctrl+C.',
       },
       {
-        name: 'Paste into PasteMagic',
-        text: 'Press Ctrl+V on PasteMagic to strip MsoNormal classes, Calibri/Segoe UI font locks, and Office XML wrappers.',
+        name: 'Paste anywhere on this page',
+        text: 'Press Ctrl+V to replace the sample above and strip Word formatting while preserving structure.',
       },
       {
-        name: 'Export clean HTML, Markdown, or Rich Text',
-        text: 'Press Ctrl+C to copy clean rich text, or switch to HTML / Markdown for WordPress, Ghost, Webflow, or documentation.',
+        name: 'Copy the clean version',
+        text: 'Click Copy clean text, or switch the output tab to Plain text or Markdown if you need plain writing.',
       },
     ],
     faqs: [
       {
-        question: 'Does PasteMagic remove Word Calibri and Times New Roman font locks?',
+        question: 'Does this keep Word tables clean?',
         answer:
-          'Yes. All inline font-family, font-size, and color styles from Word are stripped automatically so pasted text inherits your destination document font.',
+          'Yes. Tables stay structured as clean rows and columns without carrying Word border thickness or background fills.',
       },
       {
-        question: 'Does PasteMagic clean Microsoft Word tables?',
+        question: 'Why do quotes change from curly to straight?',
         answer:
-          'Yes. Clean table mode keeps semantic <table>, <thead>, <tbody>, <tr>, <th>, and <td> markup without Word border width and cell background bloat.',
+          'Curly smart quotes from Word often break web forms, search bars, and code blocks. PasteMagic straightens them automatically (and you can turn that off under More options).',
       },
     ],
-    sampleId: 'word-doc',
-    sampleButtonLabel: 'Load Word doc sample',
+    preloadedSampleId: 'word-doc',
     showWorkspace: true,
   },
 
   '/utm-link-cleaner': {
     path: '/utm-link-cleaner',
-    navLabel: 'UTM Link Cleaner',
-    title: 'UTM & Tracking Parameter Cleaner for Copied Links | PasteMagic',
-    h1: 'UTM & Link Tracking Cleaner',
-    subtitle: 'Strip utm_*, fbclid, and gclid parameters while keeping clean hyperlinks',
+    navLabel: 'Link Cleaner',
+    title: 'Clean Tracking Tags From Copied Links — Keep Clean URLs | PasteMagic',
+    headline: 'Clean tracking codes from copied links',
+    subtitle:
+      'Loaded with a web article example showing how marketing tags like utm_source and fbclid are stripped while keeping links clickable.',
     description:
-      'Automatically clean tracking queries (utm_source, utm_medium, fbclid, gclid, msclkid) from hyperlinks inside copied text while keeping anchor text and valid query params.',
+      'Remove utm_source, fbclid, gclid, and ad-tracking codes from links inside copied articles while preserving clean clickable links and text formatting.',
     keywords:
-      'UTM parameter remover, strip tracking links, remove fbclid gclid, clean copied links, link tracking cleaner, clipboard URL sanitizer, PasteMagic',
+      'clean tracking links, remove utm from copied text, strip fbclid gclid, clean web links when copying, PasteMagic',
     canonical: `${SITE_URL}/utm-link-cleaner`,
-    directAnswerTitle: 'Which tracking parameters does PasteMagic strip from copied links?',
+    directAnswerTitle: 'How link cleaning works inside copied articles',
     directAnswer:
-      'PasteMagic inspects every hyperlink inside pasted HTML and removes 20 common analytics and ad-tracking parameters—including utm_source, utm_medium, utm_campaign, utm_term, utm_content, fbclid, gclid, msclkid, mc_cid, mc_eid, and _hsenc—while keeping functional query parameters intact and blocking unsafe javascript: URLs.',
-    highlights: [
-      {
-        title: 'Preserves working links',
-        body: 'Keeps clickable anchor text and destination URLs intact while removing bloated UTM, Facebook, Google, HubSpot, and Mailchimp query tags.',
-      },
-      {
-        title: 'Keeps legitimate query strings',
-        body: 'Parses URLs structurally so non-tracking parameters such as ?id=42 or ?page=2 remain completely untouched.',
-      },
-      {
-        title: 'Neutralizes dangerous URL schemes',
-        body: 'Filters out unsafe javascript:, vbscript:, and inline data: link targets and strips inline event handlers like onclick.',
-      },
-    ],
-    howToTitle: 'How to remove UTM tracking parameters from copied articles',
+      'Web articles and newsletters often attach long tracking codes like ?utm_source=... or ?fbclid=... to every link. PasteMagic checks each hyperlink inside the text you paste, strips known tracking codes, and keeps the clean link and anchor text.',
+    howToTitle: 'Cleaning links in copied text',
     howToSteps: [
       {
-        name: 'Copy an article or newsletter excerpt',
-        text: 'Copy text containing hyperlinks from emails, social posts, or marketing blogs.',
+        name: 'Copy any article or newsletter section',
+        text: 'Highlight paragraphs containing links and copy them normally.',
       },
       {
-        name: 'Paste into PasteMagic',
-        text: 'Press Ctrl+V. PasteMagic cleans every href URL while preserving the anchor text and non-tracking parameters.',
+        name: 'Paste with Ctrl+V',
+        text: 'PasteMagic cleans the links and removes custom page fonts and highlights at the same time.',
       },
       {
-        name: 'Check the Sanitization Report',
-        text: 'Click Report in the output bar to see the exact number of tracking parameters and style rules stripped.',
+        name: 'Copy or turn links off completely',
+        text: 'Uncheck Links at the top if you want to keep only the words and remove every hyperlink.',
       },
     ],
     faqs: [
       {
-        question: 'Will PasteMagic break URLs that need query parameters like YouTube or search links?',
+        question: 'Will it break normal links like YouTube videos or search results?',
         answer:
-          'No. PasteMagic only strips known marketing and tracking keys (utm_*, fbclid, gclid, dclid, msclkid, mc_cid, _hsenc, etc.) and preserves other parameters.',
+          'No. Essential address details stay untouched—only known marketing and ad-tracking codes are removed.',
       },
       {
-        question: 'Can I strip links completely and keep only the text?',
+        question: 'Can I remove all links and keep just the text?',
         answer:
-          'Yes. Simply uncheck "Links" in the top bar (or press the toggle) and PasteMagic turns every link into plain text while keeping the rest of your formatting.',
+          'Yes. Uncheck Links in the top bar and every link turns back into plain readable words.',
       },
     ],
-    sampleId: 'messy-article',
-    sampleButtonLabel: 'Load UTM article sample',
+    preloadedSampleId: 'messy-article',
     showWorkspace: true,
   },
 
   '/html-to-markdown': {
     path: '/html-to-markdown',
-    navLabel: 'HTML to Markdown',
-    title: 'Clipboard Rich Text & HTML to Clean Markdown Converter | PasteMagic',
-    h1: 'Clipboard HTML to Clean Markdown',
-    subtitle: 'Convert copied web pages, Docs, and Word text into GitHub-Flavored Markdown',
+    navLabel: 'Markdown',
+    title: 'Turn Copied Rich Text Into Clean Markdown | PasteMagic',
+    headline: 'Turn copied text into clean Markdown',
+    subtitle:
+      'Loaded in Markdown view—paste any formatted page or document and copy clean Markdown right away.',
     description:
-      'Convert messy copied rich text from websites, Google Docs, or Microsoft Word directly into clean GitHub-Flavored Markdown. One-click copy or Alt+M.',
+      'Paste formatted text from web pages, Google Docs, or Word and convert it directly into clean Markdown headings, bold text, lists, and links.',
     keywords:
-      'clipboard to markdown, HTML to markdown online, Google Docs to markdown, Word to markdown, paste rich text as markdown, GitHub Flavored Markdown converter, PasteMagic',
+      'paste as markdown, convert copied text to markdown, Google Docs to markdown, Word to markdown, PasteMagic',
     canonical: `${SITE_URL}/html-to-markdown`,
-    directAnswerTitle: 'How do you convert copied rich text directly to Markdown?',
+    directAnswerTitle: 'Turning copied documents into clean Markdown',
     directAnswer:
-      'Paste any copied rich text from a web page, Google Doc, or Word file into PasteMagic using Ctrl+V. PasteMagic sanitizes the DOM tree locally and automatically outputs clean GitHub-Flavored Markdown—supporting headings (#–######), bold (**text**), italics (*text*), lists, blockquotes, fenced code blocks, tables, and tracking-free links.',
-    highlights: [
-      {
-        title: 'Sanitize before converting',
-        body: 'Because PasteMagic removes Word XML, Docs spans, and tracking parameters first, the generated Markdown stays clean and free of raw HTML remnants.',
-      },
-      {
-        title: 'GitHub-Flavored Markdown output',
-        body: 'Supports headings, unordered and ordered lists, blockquotes, inline code, fenced code blocks, Markdown tables, and clean [label](url) links.',
-      },
-      {
-        title: 'Instant keyboard export',
-        body: 'Press Alt+M anywhere on the page or click MD in the output toolbar to copy clean Markdown straight to your clipboard.',
-      },
-    ],
-    howToTitle: 'How to turn copied web articles or docs into clean Markdown',
+      'Instead of rewriting headings, bullets, and links by hand, paste any copied article or document into PasteMagic. It removes messy website styles first and gives you clean Markdown ready for notes, READMEs, or writing apps.',
+    howToTitle: 'Converting copied text to Markdown',
     howToSteps: [
       {
-        name: 'Copy formatted content',
-        text: 'Copy sections from documentation sites, Notion, Google Docs, or Word.',
+        name: 'Copy formatted text',
+        text: 'Copy from any web page, Google Doc, Word document, or email.',
       },
       {
-        name: 'Paste with Ctrl+V',
-        text: 'PasteMagic receives the rich HTML from your clipboard, cleans all inline styles, and generates Markdown automatically.',
+        name: 'Paste anywhere here',
+        text: 'Press Ctrl+V to clean the text and switch straight into Markdown output.',
       },
       {
-        name: 'Copy Markdown (Alt+M)',
-        text: 'Click the Markdown tab or press Alt+M to copy clean Markdown for GitHub, Obsidian, README files, or AI prompts.',
+        name: 'Copy Markdown',
+        text: 'Click Copy Markdown (or press Alt+M) to put the clean Markdown onto your clipboard.',
       },
     ],
     faqs: [
       {
-        question: 'Does the Markdown converter strip UTM tags from links too?',
+        question: 'Does Markdown output also clean tracking links?',
         answer:
-          'Yes. All sanitization rules—including UTM/tracking removal, smart quote straightening, and zero-width space removal—run before Markdown generation.',
+          'Yes. Tracking codes are cleaned from links before Markdown is generated.',
       },
       {
-        question: 'Does PasteMagic send my text to an API to generate Markdown?',
+        question: 'Does my text get uploaded anywhere to convert?',
         answer:
-          'No. Both the HTML sanitizer and the Markdown transformer run 100% locally in your browser with zero network requests.',
+          'No. Everything converts locally inside your browser.',
       },
     ],
-    sampleId: 'messy-article',
-    sampleButtonLabel: 'Load sample article',
+    preloadedSampleId: 'messy-article',
     defaultOutputTab: 'markdown',
     showWorkspace: true,
   },
 
   '/faq': {
     path: '/faq',
-    navLabel: 'FAQ',
-    title: 'PasteMagic FAQ, Keyboard Shortcuts & Privacy Architecture | Tria Morph Systems',
-    h1: 'PasteMagic Frequently Asked Questions',
-    subtitle: 'Answers on formatting preservation, privacy, shortcuts, and compatibility',
+    navLabel: 'Help & FAQ',
+    title: 'PasteMagic Help, Shortcuts & Common Questions | Tria Morph Systems',
+    headline: 'Help & common questions',
+    subtitle: 'Everything to know about PasteMagic, keyboard shortcuts, and privacy.',
     description:
-      'Complete FAQ for PasteMagic by Tria Morph Systems: how auto-paste/auto-copy works, why client-side DOMParser sanitization is private, supported apps, and keyboard shortcuts.',
+      'Answers to common questions about PasteMagic by Tria Morph Systems: keeping bold and links when pasting, keyboard shortcuts, supported apps, and browser privacy.',
     keywords:
-      'PasteMagic FAQ, clipboard cleaner privacy, paste without formatting shortcuts, Ctrl+V auto paste, Google Docs Word cleaner FAQ, Tria Morph Systems',
+      'PasteMagic help, PasteMagic FAQ, paste without formatting shortcuts, clipboard privacy, Tria Morph Systems',
     canonical: `${SITE_URL}/faq`,
-    directAnswerTitle: 'Summary: How PasteMagic Works',
+    directAnswerTitle: 'How PasteMagic works at a glance',
     directAnswer:
-      'PasteMagic is a browser-based clipboard sanitizer created by Tria Morph Systems (https://triamorphsystems.com/). Using your browser’s built-in DOMParser and Async Clipboard API, it lets you press Ctrl+V anywhere to sanitize copied rich text and Ctrl+C anywhere to copy clean formatted output back to Google Docs, Microsoft Word, Notion, Slack, or Gmail.',
-    highlights: [
-      {
-        title: '100% client-side execution',
-        body: 'No backend database, no analytics tracking clipboard text, and no server uploads. All processing stays in browser memory.',
-      },
-      {
-        title: 'Multi-MIME ClipboardItem support',
-        body: 'Writes both text/html and text/plain simultaneously so rich editors paste clean formatting while code editors receive clean plain text.',
-      },
-      {
-        title: 'Local clip history',
-        body: 'Recent clips are stored exclusively in your browser localStorage and can be cleared at any time from the History drawer.',
-      },
-    ],
-    howToTitle: 'Keyboard shortcuts reference',
+      'PasteMagic cleans copied text directly inside your browser. Press Ctrl+V anywhere on the main page to paste and clean, use the simple checkboxes to pick what formatting stays, and press Ctrl+C to copy the clean result back to Word, Google Docs, Notion, or email.',
+    howToTitle: 'Helpful keyboard shortcuts',
     howToSteps: [
       {
-        name: 'Ctrl+V / Cmd+V (Anywhere)',
-        text: 'Auto-captures clipboard HTML or text and runs sanitization immediately without focusing the input box.',
+        name: 'Ctrl+V (or Cmd+V on Mac)',
+        text: 'Automatically pastes from your clipboard and cleans the text, even if you did not click inside the box.',
       },
       {
-        name: 'Ctrl+C / Cmd+C (When no text is highlighted)',
-        text: 'Auto-copies the clean formatted rich text output back to your system clipboard.',
+        name: 'Ctrl+C (or Cmd+C on Mac)',
+        text: 'Copies your clean formatted text back to the clipboard when no words are highlighted.',
       },
       {
-        name: 'Ctrl+Enter / Cmd+Enter',
-        text: 'Explicitly copies clean rich formatted output.',
-      },
-      {
-        name: 'Alt+M / Alt+H / Alt+T / Alt+C',
-        text: 'Copy clean Markdown (Alt+M), clean HTML (Alt+H), plain text (Alt+T), or clear the input editor (Alt+C).',
+        name: 'Alt+M / Alt+T / Alt+C',
+        text: 'Quickly copy Markdown (Alt+M), copy plain text (Alt+T), or clear the workspace (Alt+C).',
       },
     ],
     faqs: [
       {
-        question: 'How is PasteMagic different from Ctrl+Shift+V (Paste as plain text)?',
+        question: 'Which apps can I paste the cleaned text into?',
         answer:
-          'Ctrl+Shift+V deletes every formatting tag—removing bold, italics, headings, lists, tables, and clickable links. PasteMagic removes only visual clutter (fonts, font sizes, background highlights, colors, Word XML, and UTM parameters) while preserving semantic structure.',
+          'PasteMagic works smoothly with Google Docs, Microsoft Word, Gmail, Outlook, Notion, Slack, Apple Notes, WordPress, and most modern editors.',
       },
       {
-        question: 'Which destination apps work with "Copy formatted"?',
+        question: 'Why use PasteMagic instead of pasting into Notepad?',
         answer:
-          'Google Docs, Microsoft Word, Notion, Slack, Gmail, Apple Notes, Linear, Confluence, WordPress, and most rich-text editors accept PasteMagic’s dual text/html + text/plain clipboard output cleanly.',
+          'Notepad removes everything—your bold text, italics, headings, lists, and clickable links are all lost. PasteMagic removes only messy fonts, colors, highlights, and hidden clutter while keeping the formatting you actually care about.',
       },
       {
-        question: 'Can I paste directly from Google Docs and Microsoft Word?',
+        question: 'Can PasteMagic read my clipboard in the background?',
         answer:
-          'Yes. PasteMagic includes dedicated normalization passes for Google Docs styled <span> elements and Microsoft Word MsoNormal classes, conditional comments, and Office XML tags.',
+          'No. PasteMagic only reads clipboard text when you actively press Ctrl+V or click the Paste button while on the site.',
       },
       {
-        question: 'Does PasteMagic store or upload my clipboard contents?',
+        question: 'Does PasteMagic save or upload what I paste?',
         answer:
-          'Never. PasteMagic has zero backend endpoints. Sanitization runs via window.DOMParser inside your browser tab, and history is saved strictly inside localStorage on your own device.',
+          'Never. All cleaning runs 100% locally inside your browser tab. Optional recent clips are saved strictly on your own device and can be cleared anytime.',
       },
       {
-        question: 'Is PasteMagic free to use?',
+        question: 'Who built and owns PasteMagic?',
         answer:
-          'Yes. PasteMagic is completely free, open-source under the MIT license, and built by Tria Morph Systems (https://triamorphsystems.com/).',
-      },
-      {
-        question: 'Who owns and maintains PasteMagic?',
-        answer:
-          'PasteMagic is built, maintained, and owned by Tria Morph Systems. Visit https://triamorphsystems.com/ to learn more about Tria Morph Systems and its software products.',
+          'PasteMagic is built, maintained, and owned by Tria Morph Systems (https://triamorphsystems.com/).',
       },
     ],
     showWorkspace: false,
@@ -443,59 +346,45 @@ export const PAGES: Record<RoutePath, PageConfig> = {
     path: '/about',
     navLabel: 'About',
     title: 'About PasteMagic — Built & Owned by Tria Morph Systems',
-    h1: 'About PasteMagic',
-    subtitle: 'Built and owned by Tria Morph Systems (triamorphsystems.com)',
+    headline: 'About PasteMagic',
+    subtitle: 'A quiet, privacy-first tool built by Tria Morph Systems.',
     description:
-      'Learn about PasteMagic, a client-side clipboard styling sanitizer built by Tria Morph Systems (https://triamorphsystems.com/). Architecture, privacy guarantees, and open-source details.',
+      'PasteMagic is a free, privacy-first clipboard cleaner built and owned by Tria Morph Systems (https://triamorphsystems.com/). Learn why we built it and how it works.',
     keywords:
-      'About PasteMagic, Tria Morph Systems, triamorphsystems.com, clipboard sanitizer architecture, DOMParser HTML sanitizer, open source clipboard cleaner',
+      'About PasteMagic, Tria Morph Systems, triamorphsystems.com, clipboard cleaner, privacy-first web utility',
     canonical: `${SITE_URL}/about`,
-    directAnswerTitle: 'About PasteMagic & Tria Morph Systems',
+    directAnswerTitle: 'Why we built PasteMagic',
     directAnswer:
-      'PasteMagic (https://pastemagic.vercel.app/) is a free, open-source clipboard sanitization web application engineered and owned by Tria Morph Systems (https://triamorphsystems.com/). It replaces the "paste into Notepad" workaround with surgical, client-side DOM sanitization.',
-    highlights: [
-      {
-        title: 'Owner & Creator: Tria Morph Systems',
-        body: 'PasteMagic is built and maintained by Tria Morph Systems (https://triamorphsystems.com/), focusing on fast, privacy-first web utilities and software engineering.',
-      },
-      {
-        title: 'Sandboxed DOMParser Engine',
-        body: 'Rather than fragile regex HTML stripping, PasteMagic parses clipboard input through the native browser DOMParser to safely traverse nodes without executing scripts.',
-      },
-      {
-        title: 'Built with React 19, TypeScript & Tailwind v4',
-        body: 'Engineered for sub-second load times, clean light and dark themes, accessible keyboard navigation, and zero server runtime overhead.',
-      },
-    ],
-    howToTitle: 'Sanitization pipeline architecture',
+      'Everyone runs into the same everyday annoyance: you copy a helpful paragraph from a website or Google Doc, paste it into an email or Word file, and suddenly your page has mismatched fonts, bright yellow highlights, and giant headings. Built by Tria Morph Systems (https://triamorphsystems.com/), PasteMagic solves that in two keystrokes without destroying bold text, lists, or links.',
+    howToTitle: 'What PasteMagic cleans automatically',
     howToSteps: [
       {
-        name: '1. Preprocessing & Text Cleanup',
-        text: 'Strips HTML comments, Office conditional blocks, <style>/<script> tags, Word XML namespaces, curly quotes, zero-width spaces, and non-breaking spaces.',
+        name: 'Fonts, sizes, and background highlights',
+        text: 'Removes forced fonts like Arial or Times New Roman, odd text sizes, and bright highlight boxes.',
       },
       {
-        name: '2. Sandboxed DOM Parsing & Span Lifting',
-        text: 'Parses HTML into an isolated DOM tree and promotes Google Docs styled spans into semantic <strong>, <em>, <u>, and <s> elements.',
+        name: 'Hidden document clutter',
+        text: 'Strips messy wrapper tags left behind by Microsoft Word, Google Docs, and web CMS pages.',
       },
       {
-        name: '3. Attribute, Style & URL Filtering',
-        text: 'Strips unwanted CSS rules, classes, IDs, dangerous schemes, event handlers, and marketing query parameters based on your active toggles.',
+        name: 'Messy quotes, extra spacing, and link trackers',
+        text: 'Fixes curly quotation marks, deletes invisible spaces, collapses blank lines, and strips tracking tags from web links.',
       },
       {
-        name: '4. Multi-Format Emission',
-        text: 'Outputs clean semantic HTML, GitHub-Flavored Markdown, sanitized plain text, and a real-time character/style reduction report.',
+        name: 'Runs privately on your device',
+        text: 'Works instantly in your browser with zero account sign-ups, ads, or server uploads.',
       },
     ],
     faqs: [
       {
-        question: 'Who built PasteMagic?',
+        question: 'Who owns PasteMagic?',
         answer:
-          'PasteMagic was built and is owned by Tria Morph Systems (https://triamorphsystems.com/). Source code is available at https://github.com/triamorphsystems/pastemagic.',
+          'PasteMagic is built and owned by Tria Morph Systems (https://triamorphsystems.com/). The source code is open on GitHub at https://github.com/triamorphsystems/pastemagic.',
       },
       {
-        question: 'How can AI agents and search crawlers index PasteMagic?',
+        question: 'Is PasteMagic free to use?',
         answer:
-          'PasteMagic publishes pre-rendered HTML routes, Schema.org JSON-LD graphs, sitemap.xml, robots.txt, and LLM documentation at /llms.txt and /llms-full.txt.',
+          'Yes, PasteMagic is completely free to use for personal, academic, and work documents.',
       },
     ],
     showWorkspace: false,
@@ -510,11 +399,6 @@ export function normalizePath(pathname: string): RoutePath {
     return clean as RoutePath;
   }
   return '/';
-}
-
-export function isKnownPath(pathname: string): boolean {
-  const clean = pathname.replace(/\/+$/, '') || '/';
-  return clean in PAGES;
 }
 
 export function buildStructuredData(page: PageConfig): Record<string, unknown> {
@@ -532,7 +416,7 @@ export function buildStructuredData(page: PageConfig): Record<string, unknown> {
       '@id': `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: 'PasteMagic',
-      description: 'Smart clipboard styling sanitizer built by Tria Morph Systems.',
+      description: 'Paste copied text without unwanted fonts, colors, or highlights.',
       inLanguage: 'en-US',
       publisher: { '@id': `${OWNER_URL}#organization` },
       creator: { '@id': `${OWNER_URL}#organization` },
@@ -554,12 +438,12 @@ export function buildStructuredData(page: PageConfig): Record<string, unknown> {
       '@type': 'WebApplication',
       '@id': `${SITE_URL}/#webapp`,
       name: 'PasteMagic',
-      alternateName: 'PasteMagic Clipboard Styling Sanitizer',
+      alternateName: 'PasteMagic Clipboard Cleaner',
       url: `${SITE_URL}/`,
       description:
-        'A 100% client-side clipboard styling sanitizer that preserves semantic formatting (bold, italic, underline, lists, headings, links, tables) while stripping unwanted fonts, colors, inline CSS, Microsoft Word XML, and URL tracking parameters.',
+        'A free, client-side clipboard cleaner that keeps bold, italics, underline, lists, headings, and links while stripping unwanted fonts, colors, highlights, Word clutter, and tracking links.',
       applicationCategory: 'UtilitiesApplication',
-      applicationSubCategory: 'Productivity & Text Formatting',
+      applicationSubCategory: 'Productivity & Writing Tools',
       operatingSystem: 'Web Browser, Windows, macOS, Linux, ChromeOS',
       browserRequirements: 'Requires JavaScript and a modern web browser',
       isAccessibleForFree: true,
@@ -581,13 +465,12 @@ export function buildStructuredData(page: PageConfig): Record<string, unknown> {
         priceCurrency: 'USD',
       },
       featureList: [
-        'Selective preservation of bold, italic, underline, lists, headings, tables, and hyperlinks',
-        'Automatic removal of inline fonts, sizes, text colors, and background highlights',
-        'Automated Google Docs span-to-semantic tag conversion and Microsoft Word XML cleanup',
-        'URL tracking parameter stripping (utm_*, fbclid, gclid)',
-        'Global Ctrl+V auto-paste and Ctrl+C auto-copy clean rich text',
-        'Multi-format export: Rich Text, GitHub-Flavored Markdown, Clean HTML, and Plain Text',
-        '100% client-side processing with zero server uploads',
+        'Keep bold, italic, underline, lists, headings, tables, and clickable links',
+        'Remove custom fonts, sizes, text colors, and highlight backgrounds',
+        'Clean Google Docs highlights and Microsoft Word hidden formatting automatically',
+        'Remove tracking tags from copied web links',
+        'Global Ctrl+V auto-paste and Ctrl+C auto-copy workflow',
+        '100% browser-based privacy with zero server uploads',
       ],
     },
     {

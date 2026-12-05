@@ -1,19 +1,17 @@
 import React from 'react';
-import { ArrowRight, Check, Minus, ExternalLink } from 'lucide-react';
+import { ArrowRight, Check, Minus } from 'lucide-react';
 import { PageConfig, PAGE_LIST, RoutePath, OWNER_URL, OWNER_NAME, REPO_URL } from '../data/pages';
 
 interface PageSectionsProps {
   page: PageConfig;
   currentPath: RoutePath;
   onNavigate: (path: RoutePath) => void;
-  onLoadSample?: (sampleId: string) => void;
 }
 
 export const PageSections: React.FC<PageSectionsProps> = ({
   page,
   currentPath,
   onNavigate,
-  onLoadSample,
 }) => {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: RoutePath) => {
     e.preventDefault();
@@ -21,146 +19,98 @@ export const PageSections: React.FC<PageSectionsProps> = ({
   };
 
   return (
-    <div className="space-y-6 pt-2">
-      {/* Tool-specific Hero Context Strip when on dedicated sub-pages */}
-      {currentPath !== '/' && (
-        <section
-          aria-label="Page introduction"
-          className="p-5 rounded-2xl bg-white dark:bg-[#16181d] border border-slate-200/90 dark:border-neutral-800/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-        >
-          <div className="space-y-1 max-w-2xl">
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-neutral-400">
-              <a
-                href="/"
-                onClick={(e) => handleLinkClick(e, '/')}
-                className="hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2"
-              >
-                PasteMagic
-              </a>
-              <span aria-hidden="true">/</span>
-              <span className="text-slate-700 dark:text-neutral-300 font-medium">{page.navLabel}</span>
-            </div>
-            <h2 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-neutral-100">
-              {page.h1}
-            </h2>
-            <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
-              {page.description}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {page.sampleId && onLoadSample && (
-              <button
-                type="button"
-                onClick={() => onLoadSample(page.sampleId!)}
-                className="px-3.5 py-2 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-colors cursor-pointer"
-              >
-                {page.sampleButtonLabel || 'Load sample'}
-              </button>
-            )}
-            {!page.showWorkspace && (
-              <a
-                href="/"
-                onClick={(e) => handleLinkClick(e, '/')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-colors"
-              >
-                <span>Open Sanitizer</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* AEO Direct Answer + Key Capabilities */}
-      <section aria-label={page.directAnswerTitle} className="space-y-4">
-        <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#16181d] border border-slate-200/80 dark:border-neutral-800/80">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-neutral-100 mb-1.5">
-            {page.directAnswerTitle}
-          </h2>
-          <p className="text-xs sm:text-[13px] text-slate-600 dark:text-neutral-300 leading-relaxed">
-            {page.directAnswer}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          {page.highlights.map((item, idx) => (
-            <article
-              key={idx}
-              className="p-4 rounded-xl bg-white/80 dark:bg-[#16181d]/80 border border-slate-200/70 dark:border-neutral-800/70"
+    <div
+      className={
+        page.showWorkspace
+          ? 'mt-8 pt-8 border-t border-stone-200/80 dark:border-neutral-800/80 space-y-8'
+          : 'space-y-8'
+      }
+    >
+      {/* Direct Answer + Action on non-workspace pages */}
+      <section aria-label={page.directAnswerTitle} className="max-w-3xl space-y-3">
+        <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+          {page.directAnswerTitle}
+        </h2>
+        <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          {page.directAnswer}
+        </p>
+        {!page.showWorkspace && (
+          <div className="pt-2">
+            <a
+              href="/"
+              onClick={(e) => handleLinkClick(e, '/')}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-indigo-700 hover:bg-indigo-800 text-white dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white transition-colors"
             >
-              <h3 className="text-xs font-semibold text-slate-900 dark:text-neutral-100 mb-1">
-                {item.title}
-              </h3>
-              <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed">
-                {item.body}
-              </p>
-            </article>
-          ))}
-        </div>
+              <span>Open clipboard cleaner</span>
+              <ArrowRight className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
+            </a>
+          </div>
+        )}
       </section>
 
-      {/* GEO Structured Comparison Table (on Home and tool pages) */}
-      {page.showWorkspace && (
+      {/* Clean Comparison Table (Home page only to avoid repetition) */}
+      {page.showComparisonTable && (
         <section
-          aria-label="Clipboard sanitizer comparison"
-          className="rounded-2xl bg-white dark:bg-[#16181d] border border-slate-200/80 dark:border-neutral-800/80 overflow-hidden"
+          aria-label="PasteMagic compared to Notepad and normal paste"
+          className="rounded-2xl bg-white dark:bg-[#1A1A1C] border border-stone-200 dark:border-neutral-800 overflow-hidden"
         >
-          <div className="px-4 py-3 border-b border-slate-100 dark:border-neutral-800/80">
-            <h2 className="text-xs font-semibold text-slate-900 dark:text-neutral-100">
-              PasteMagic vs Plain Paste (Notepad / Ctrl+Shift+V) vs Standard Paste
+          <div className="px-5 py-3.5 border-b border-stone-100 dark:border-neutral-800/80">
+            <h2 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+              How PasteMagic compares
             </h2>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full text-left border-collapse text-xs sm:text-[13px]">
               <thead>
-                <tr className="border-b border-slate-100 dark:border-neutral-800/80 bg-slate-50/60 dark:bg-neutral-900/30 text-slate-600 dark:text-neutral-300">
-                  <th className="py-2.5 px-4 font-medium">Behavior</th>
-                  <th className="py-2.5 px-4 font-semibold text-indigo-700 dark:text-indigo-400">PasteMagic</th>
-                  <th className="py-2.5 px-4 font-medium">Notepad / Ctrl+Shift+V</th>
-                  <th className="py-2.5 px-4 font-medium">Standard Ctrl+V</th>
+                <tr className="border-b border-stone-100 dark:border-neutral-800/80 bg-[#FAF9F6] dark:bg-[#141416] text-zinc-600 dark:text-zinc-300">
+                  <th className="py-3 px-5 font-medium">What happens when you paste</th>
+                  <th className="py-3 px-5 font-semibold text-indigo-800 dark:text-indigo-300">
+                    PasteMagic
+                  </th>
+                  <th className="py-3 px-5 font-medium">Notepad / Plain paste</th>
+                  <th className="py-3 px-5 font-medium">Regular Ctrl+V</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-neutral-800/70 text-slate-600 dark:text-neutral-400">
+              <tbody className="divide-y divide-stone-100 dark:divide-neutral-800/70 text-zinc-600 dark:text-zinc-400">
                 <tr>
-                  <td className="py-2.5 px-4 font-medium text-slate-800 dark:text-neutral-200">Strips unwanted fonts, sizes &amp; highlight colors</td>
-                  <td className="py-2.5 px-4 text-emerald-700 dark:text-emerald-400 font-medium">
-                    <span className="inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" aria-hidden="true" /> Yes</span>
+                  <td className="py-3 px-5 font-medium text-zinc-800 dark:text-zinc-200">
+                    Removes mismatched fonts and highlight colors
                   </td>
-                  <td className="py-2.5 px-4">Yes</td>
-                  <td className="py-2.5 px-4">No</td>
+                  <td className="py-3 px-5 text-emerald-700 dark:text-emerald-400 font-medium">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Check className="w-4 h-4 stroke-[1.5]" aria-hidden="true" /> Yes
+                    </span>
+                  </td>
+                  <td className="py-3 px-5">Yes</td>
+                  <td className="py-3 px-5">No</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-4 font-medium text-slate-800 dark:text-neutral-200">Keeps bold, italics, headings &amp; bullet lists</td>
-                  <td className="py-2.5 px-4 text-emerald-700 dark:text-emerald-400 font-medium">
-                    <span className="inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" aria-hidden="true" /> Selective toggles</span>
+                  <td className="py-3 px-5 font-medium text-zinc-800 dark:text-zinc-200">
+                    Keeps bold, italics, headings, and lists
                   </td>
-                  <td className="py-2.5 px-4"><span className="inline-flex items-center gap-1"><Minus className="w-3.5 h-3.5" aria-hidden="true" /> Strips everything</span></td>
-                  <td className="py-2.5 px-4">Yes (with CSS bloat)</td>
+                  <td className="py-3 px-5 text-emerald-700 dark:text-emerald-400 font-medium">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Check className="w-4 h-4 stroke-[1.5]" aria-hidden="true" /> Your choice
+                    </span>
+                  </td>
+                  <td className="py-3 px-5">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Minus className="w-4 h-4 stroke-[1.5]" aria-hidden="true" /> Lost
+                    </span>
+                  </td>
+                  <td className="py-3 px-5">Yes, with extra clutter</td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 px-4 font-medium text-slate-800 dark:text-neutral-200">Preserves clickable links &amp; strips UTM tracking</td>
-                  <td className="py-2.5 px-4 text-emerald-700 dark:text-emerald-400 font-medium">
-                    <span className="inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" aria-hidden="true" /> Clean URLs kept</span>
+                  <td className="py-3 px-5 font-medium text-zinc-800 dark:text-zinc-200">
+                    Keeps clickable links without tracking tags
                   </td>
-                  <td className="py-2.5 px-4">Deletes links</td>
-                  <td className="py-2.5 px-4">Keeps tracking tags</td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 px-4 font-medium text-slate-800 dark:text-neutral-200">Cleans Word MsoNormal &amp; Google Docs spans</td>
-                  <td className="py-2.5 px-4 text-emerald-700 dark:text-emerald-400 font-medium">
-                    <span className="inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" aria-hidden="true" /> Automatic</span>
+                  <td className="py-3 px-5 text-emerald-700 dark:text-emerald-400 font-medium">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Check className="w-4 h-4 stroke-[1.5]" aria-hidden="true" /> Clean links
+                    </span>
                   </td>
-                  <td className="py-2.5 px-4">Plain text only</td>
-                  <td className="py-2.5 px-4">Breaks destination layout</td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 px-4 font-medium text-slate-800 dark:text-neutral-200">Exports Markdown, Clean HTML &amp; Plain text</td>
-                  <td className="py-2.5 px-4 text-emerald-700 dark:text-emerald-400 font-medium">
-                    <span className="inline-flex items-center gap-1"><Check className="w-3.5 h-3.5" aria-hidden="true" /> 100% Client-side</span>
-                  </td>
-                  <td className="py-2.5 px-4">Plain text only</td>
-                  <td className="py-2.5 px-4">No</td>
+                  <td className="py-3 px-5">Removes links</td>
+                  <td className="py-3 px-5">Keeps tracking tags</td>
                 </tr>
               </tbody>
             </table>
@@ -168,25 +118,26 @@ export const PageSections: React.FC<PageSectionsProps> = ({
         </section>
       )}
 
-      {/* HowTo Steps + FAQ Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* HowTo Steps */}
+      {/* Steps & FAQ */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section
           aria-label={page.howToTitle}
-          className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#16181d] border border-slate-200/80 dark:border-neutral-800/80"
+          className="p-5 rounded-2xl bg-white dark:bg-[#1A1A1C] border border-stone-200 dark:border-neutral-800"
         >
-          <h2 className="text-xs font-semibold text-slate-900 dark:text-neutral-100 mb-3">
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-4">
             {page.howToTitle}
           </h2>
-          <ol className="space-y-3">
+          <ol className="space-y-4">
             {page.howToSteps.map((step, idx) => (
-              <li key={idx} className="flex items-start gap-2.5 text-xs">
-                <span className="w-5 h-5 rounded-md bg-slate-100 dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-slate-700 dark:text-neutral-300 font-mono text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+              <li key={idx} className="flex items-start gap-3 text-xs">
+                <span className="w-6 h-6 rounded-full bg-[#FAF9F6] dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 text-zinc-700 dark:text-zinc-300 font-medium text-[11px] flex items-center justify-center shrink-0 tabular-nums">
                   {idx + 1}
                 </span>
                 <div>
-                  <h3 className="font-medium text-slate-800 dark:text-neutral-200">{step.name}</h3>
-                  <p className="text-slate-600 dark:text-neutral-400 leading-relaxed mt-0.5">
+                  <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100">
+                    {step.name}
+                  </h3>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mt-0.5">
                     {step.text}
                   </p>
                 </div>
@@ -195,24 +146,23 @@ export const PageSections: React.FC<PageSectionsProps> = ({
           </ol>
         </section>
 
-        {/* FAQ */}
         <section
-          aria-label="Frequently asked questions"
-          className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#16181d] border border-slate-200/80 dark:border-neutral-800/80"
+          aria-label="Common questions"
+          className="p-5 rounded-2xl bg-white dark:bg-[#1A1A1C] border border-stone-200 dark:border-neutral-800"
         >
-          <h2 className="text-xs font-semibold text-slate-900 dark:text-neutral-100 mb-3">
-            Frequently asked questions
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-4">
+            Common questions
           </h2>
-          <dl className="space-y-3">
+          <dl className="space-y-4">
             {page.faqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="pb-3 last:pb-0 border-b last:border-b-0 border-slate-100 dark:border-neutral-800/70"
+                className="pb-4 last:pb-0 border-b last:border-b-0 border-stone-100 dark:border-neutral-800/80"
               >
-                <dt className="text-xs font-medium text-slate-800 dark:text-neutral-200">
+                <dt className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100">
                   {faq.question}
                 </dt>
-                <dd className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed mt-1">
+                <dd className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mt-1">
                   {faq.answer}
                 </dd>
               </div>
@@ -221,27 +171,36 @@ export const PageSections: React.FC<PageSectionsProps> = ({
         </section>
       </div>
 
-      {/* Specialized PasteMagic Tools & Guides Internal Links */}
-      <section
-        aria-label="PasteMagic specialized tools and guides"
-        className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#16181d] border border-slate-200/80 dark:border-neutral-800/80"
-      >
+      {/* Quiet Mode Links Strip */}
+      <section aria-label="Specific cleaners and guides" className="pt-2">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 className="text-xs font-semibold text-slate-900 dark:text-neutral-100">
-            PasteMagic cleaners &amp; guides
+          <h2 className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            More PasteMagic tools and guides
           </h2>
-          <a
-            href={OWNER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
-          >
-            <span>Owned by {OWNER_NAME}</span>
-            <ExternalLink className="w-3 h-3" aria-hidden="true" />
-          </a>
+          {currentPath === '/about' && (
+            <div className="flex items-center gap-3 text-xs text-zinc-600 dark:text-zinc-400">
+              <a
+                href={OWNER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-700 dark:text-indigo-400 hover:underline font-medium"
+              >
+                {OWNER_NAME}
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-zinc-900 dark:hover:text-zinc-200 hover:underline"
+              >
+                GitHub
+              </a>
+            </div>
+          )}
         </div>
 
-        <nav aria-label="Related PasteMagic pages" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        <nav aria-label="PasteMagic pages" className="flex flex-wrap items-center gap-2">
           {PAGE_LIST.map((item) => {
             const active = item.path === currentPath;
             return (
@@ -250,56 +209,17 @@ export const PageSections: React.FC<PageSectionsProps> = ({
                 href={item.path}
                 onClick={(e) => handleLinkClick(e, item.path)}
                 aria-current={active ? 'page' : undefined}
-                className={`p-3 rounded-xl border transition-colors text-xs block ${
+                className={`px-3 py-1.5 rounded-lg text-xs border transition-colors ${
                   active
-                    ? 'bg-indigo-50/70 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800/80 text-indigo-950 dark:text-indigo-200'
-                    : 'bg-slate-50/50 dark:bg-neutral-900/30 border-slate-200/70 dark:border-neutral-800 hover:border-slate-300 dark:hover:border-neutral-700 text-slate-700 dark:text-neutral-300'
+                    ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100 font-medium'
+                    : 'bg-white dark:bg-[#1A1A1C] border-stone-200 dark:border-neutral-800 text-zinc-600 dark:text-zinc-300 hover:border-stone-300 dark:hover:border-neutral-700 hover:text-zinc-900 dark:hover:text-zinc-100'
                 }`}
               >
-                <div className="font-medium text-slate-900 dark:text-neutral-100">
-                  {item.navLabel}
-                </div>
-                <p className="text-[11px] text-slate-500 dark:text-neutral-400 mt-0.5 line-clamp-2">
-                  {item.subtitle}
-                </p>
+                {item.navLabel}
               </a>
             );
           })}
         </nav>
-
-        {currentPath === '/about' && (
-          <div className="mt-4 pt-4 border-t border-slate-100 dark:border-neutral-800/80 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 dark:text-neutral-400">
-            <p>
-              PasteMagic is engineered, published, and maintained by{' '}
-              <a
-                href={OWNER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
-              >
-                Tria Morph Systems ({OWNER_URL})
-              </a>
-              .
-            </p>
-            <div className="flex items-center gap-3">
-              <a
-                href={REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-slate-900 dark:hover:text-neutral-200 underline underline-offset-2"
-              >
-                Source on GitHub
-              </a>
-              <span aria-hidden="true">·</span>
-              <a
-                href="/llms-full.txt"
-                className="hover:text-slate-900 dark:hover:text-neutral-200 underline underline-offset-2 font-mono text-[11px]"
-              >
-                llms-full.txt
-              </a>
-            </div>
-          </div>
-        )}
       </section>
     </div>
   );

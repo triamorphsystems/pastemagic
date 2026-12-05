@@ -24,14 +24,16 @@ export const Toast: React.FC<ToastProps> = ({ toast, onDismiss }) => {
   if (!toast) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50">
-      <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 text-xs font-normal shadow-md">
+    <div className="fixed bottom-5 right-5 z-50" role="status" aria-live="polite">
+      <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs shadow-md">
         <span>{toast.text}</span>
         <button
+          type="button"
           onClick={onDismiss}
-          className="ml-1 opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
+          aria-label="Dismiss notification"
+          className="opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
         >
-          <X className="w-3 h-3 stroke-[2]" />
+          <X className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
         </button>
       </div>
     </div>

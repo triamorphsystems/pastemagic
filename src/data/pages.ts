@@ -47,9 +47,9 @@ export const PAGES: Record<RoutePath, PageConfig> = {
     path: '/',
     navLabel: 'Cleaner',
     title: 'PasteMagic — Paste Copied Text Without Messy Formatting | Tria Morph Systems',
-    headline: 'Paste copied text without the mess',
+    headline: 'Paste clean text, not the mess behind it',
     subtitle:
-      'Keep bold, italics, lists, headings, and links while removing unwanted fonts, colors, and highlights.',
+      'Keep bold, lists, headings, and links when copying from Google Docs, Word, or any webpage—without stray fonts or highlights.',
     description:
       'Clean copied text before you paste it into Word, Google Docs, or email. Keep bold, lists, headings, and links while removing unwanted fonts and highlights. Built by Tria Morph Systems.',
     keywords:

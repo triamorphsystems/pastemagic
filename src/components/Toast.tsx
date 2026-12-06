@@ -25,7 +25,7 @@ export const Toast: React.FC<ToastProps> = ({ toast, onDismiss }) => {
 
   return (
     <div className="fixed bottom-5 right-5 z-50" role="status" aria-live="polite">
-      <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs shadow-md">
+      <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#1F1B16] text-[#FDFBF7] dark:bg-[#EFE9DE] dark:text-[#161513] text-xs shadow-md">
         <span>{toast.text}</span>
         <button
           type="button"

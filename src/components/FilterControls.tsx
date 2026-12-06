@@ -24,20 +24,20 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-[#1A1A1C] border border-stone-200 dark:border-neutral-800 rounded-2xl p-4 sm:p-5 transition-colors">
+    <div className="border-b border-[#1F1B16]/8 dark:border-[#EFE9DE]/8 bg-[#F7F4EE] dark:bg-[#161513] p-4 sm:p-5 transition-colors">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+          <h2 className="text-sm font-medium text-[#1F1B16] dark:text-[#EFE9DE]">
             Detailed formatting options
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-            Fine-tune what stays and what gets cleaned up
+          <p className="text-xs text-[#5E554A] dark:text-[#AAA398] mt-0.5">
+            Fine-tune what stays and what gets removed automatically
           </p>
         </div>
         <button
           type="button"
           onClick={onReset}
-          className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 cursor-pointer px-2.5 py-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-neutral-800 transition-colors"
+          className="flex items-center gap-1.5 text-xs text-[#5E554A] hover:text-[#1F1B16] dark:text-[#AAA398] dark:hover:text-[#EFE9DE] cursor-pointer px-2.5 py-1.5 rounded-lg hover:bg-[#EFE9DF] dark:hover:bg-[#262421] transition-colors"
         >
           <RotateCcw className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
           <span>Reset defaults</span>
@@ -45,9 +45,8 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {/* Text styling */}
-        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
-          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+        <div className="bg-[#FDFBF7] dark:bg-[#1C1A18] rounded-xl p-4 border border-[#1F1B16]/8 dark:border-[#EFE9DE]/8">
+          <h3 className="text-[13px] font-medium text-[#1F1B16] dark:text-[#EFE9DE] mb-3">
             Text styling
           </h3>
           <div className="space-y-3">
@@ -77,35 +76,34 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
             />
             <ToggleItem
               label="Keep sub and superscripts"
-              description="Preserves footnotes and formulas"
+              description="Preserves footnotes and numbers"
               checked={options.keepSubSuper}
               onChange={(c) => updateOption('keepSubSuper', c)}
             />
             <ToggleItem
               label="Keep inline code"
-              description="Preserves technical text formatting"
+              description="Preserves inline code formatting"
               checked={options.keepInlineCode}
               onChange={(c) => updateOption('keepInlineCode', c)}
             />
           </div>
         </div>
 
-        {/* Headings & structure */}
-        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
-          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
-            Headings and structure
+        <div className="bg-[#FDFBF7] dark:bg-[#1C1A18] rounded-xl p-4 border border-[#1F1B16]/8 dark:border-[#EFE9DE]/8">
+          <h3 className="text-[13px] font-medium text-[#1F1B16] dark:text-[#EFE9DE] mb-3">
+            Headings and layout
           </h3>
           <div className="space-y-3">
             <ToggleItem
               label="Keep headings"
-              description="Preserves section titles and sizes"
+              description="Preserves section titles"
               checked={options.keepHeadings}
               onChange={(c) => updateOption('keepHeadings', c)}
             />
             {!options.keepHeadings && (
-              <div className="ml-2 pl-3 border-l border-stone-200 dark:border-neutral-700 space-y-1.5 py-1">
-                <span className="text-xs text-zinc-500">
-                  When headings are turned off:
+              <div className="ml-2 pl-3 border-l border-[#1F1B16]/12 dark:border-[#EFE9DE]/12 space-y-1.5 py-1">
+                <span className="text-xs text-[#7B7266] dark:text-[#8A847A]">
+                  When turned off:
                 </span>
                 <div className="flex gap-1.5">
                   <button
@@ -113,8 +111,8 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
                     onClick={() => updateOption('headingHandling', 'flatten_to_bold')}
                     className={`text-xs px-2.5 py-1 rounded-md cursor-pointer ${
                       options.headingHandling === 'flatten_to_bold'
-                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium'
-                        : 'text-zinc-600 dark:text-zinc-400 bg-stone-200/60 dark:bg-neutral-800'
+                        ? 'bg-[#1F1B16] text-[#FDFBF7] dark:bg-[#EFE9DE] dark:text-[#161513] font-medium'
+                        : 'text-[#5E554A] dark:text-[#AAA398] bg-[#EFE9DF] dark:bg-[#262421]'
                     }`}
                   >
                     Make bold
@@ -124,11 +122,11 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
                     onClick={() => updateOption('headingHandling', 'flatten_to_p')}
                     className={`text-xs px-2.5 py-1 rounded-md cursor-pointer ${
                       options.headingHandling === 'flatten_to_p'
-                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium'
-                        : 'text-zinc-600 dark:text-zinc-400 bg-stone-200/60 dark:bg-neutral-800'
+                        ? 'bg-[#1F1B16] text-[#FDFBF7] dark:bg-[#EFE9DE] dark:text-[#161513] font-medium'
+                        : 'text-[#5E554A] dark:text-[#AAA398] bg-[#EFE9DF] dark:bg-[#262421]'
                     }`}
                   >
-                    Plain paragraph
+                    Normal paragraph
                   </button>
                 </div>
               </div>
@@ -147,16 +145,15 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
             />
             <ToggleItem
               label="Keep divider lines"
-              description="Preserves horizontal separator lines"
+              description="Preserves separator lines"
               checked={options.keepHorizontalRules}
               onChange={(c) => updateOption('keepHorizontalRules', c)}
             />
           </div>
         </div>
 
-        {/* Lists & tables */}
-        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
-          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+        <div className="bg-[#FDFBF7] dark:bg-[#1C1A18] rounded-xl p-4 border border-[#1F1B16]/8 dark:border-[#EFE9DE]/8">
+          <h3 className="text-[13px] font-medium text-[#1F1B16] dark:text-[#EFE9DE] mb-3">
             Lists and tables
           </h3>
           <div className="space-y-3">
@@ -179,8 +176,8 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
               onChange={(c) => updateOption('keepTables', c)}
             />
             {options.keepTables && (
-              <div className="ml-2 pl-3 border-l border-stone-200 dark:border-neutral-700 space-y-1.5 py-1">
-                <span className="text-xs text-zinc-500">
+              <div className="ml-2 pl-3 border-l border-[#1F1B16]/12 dark:border-[#EFE9DE]/12 space-y-1.5 py-1">
+                <span className="text-xs text-[#7B7266] dark:text-[#8A847A]">
                   Table style:
                 </span>
                 <div className="flex gap-1.5">
@@ -189,8 +186,8 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
                     onClick={() => updateOption('tableHandling', 'clean_table')}
                     className={`text-xs px-2.5 py-1 rounded-md cursor-pointer ${
                       options.tableHandling === 'clean_table'
-                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium'
-                        : 'text-zinc-600 dark:text-zinc-400 bg-stone-200/60 dark:bg-neutral-800'
+                        ? 'bg-[#1F1B16] text-[#FDFBF7] dark:bg-[#EFE9DE] dark:text-[#161513] font-medium'
+                        : 'text-[#5E554A] dark:text-[#AAA398] bg-[#EFE9DF] dark:bg-[#262421]'
                     }`}
                   >
                     Clean table
@@ -200,8 +197,8 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
                     onClick={() => updateOption('tableHandling', 'flatten_to_text')}
                     className={`text-xs px-2.5 py-1 rounded-md cursor-pointer ${
                       options.tableHandling === 'flatten_to_text'
-                        ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-medium'
-                        : 'text-zinc-600 dark:text-zinc-400 bg-stone-200/60 dark:bg-neutral-800'
+                        ? 'bg-[#1F1B16] text-[#FDFBF7] dark:bg-[#EFE9DE] dark:text-[#161513] font-medium'
+                        : 'text-[#5E554A] dark:text-[#AAA398] bg-[#EFE9DF] dark:bg-[#262421]'
                     }`}
                   >
                     Convert to text
@@ -212,27 +209,26 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
           </div>
         </div>
 
-        {/* Links & images */}
-        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
-          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+        <div className="bg-[#FDFBF7] dark:bg-[#1C1A18] rounded-xl p-4 border border-[#1F1B16]/8 dark:border-[#EFE9DE]/8">
+          <h3 className="text-[13px] font-medium text-[#1F1B16] dark:text-[#EFE9DE] mb-3">
             Links and images
           </h3>
           <div className="space-y-3">
             <ToggleItem
               label="Keep clickable links"
-              description="Keeps hyperlinks (turns into plain text if off)"
+              description="Keeps links (or turns into words if off)"
               checked={options.keepLinks}
               onChange={(c) => updateOption('keepLinks', c)}
             />
             <ToggleItem
-              label="Remove link tracking codes"
-              description="Clears ad and marketing trackers from URLs"
+              label="Clean tracking codes from links"
+              description="Strips marketing trackers from URLs"
               checked={options.stripTrackingParams}
               onChange={(c) => updateOption('stripTrackingParams', c)}
             />
             <ToggleItem
-              label="Open links in a new tab"
-              description="Makes pasted links open separately"
+              label="Open links in new tab"
+              description="Pasted links open separately"
               checked={options.openLinksInNewTab}
               onChange={(c) => updateOption('openLinksInNewTab', c)}
             />
@@ -245,9 +241,8 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
           </div>
         </div>
 
-        {/* Fonts & colors */}
-        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
-          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+        <div className="bg-[#FDFBF7] dark:bg-[#1C1A18] rounded-xl p-4 border border-[#1F1B16]/8 dark:border-[#EFE9DE]/8">
+          <h3 className="text-[13px] font-medium text-[#1F1B16] dark:text-[#EFE9DE] mb-3">
             Fonts and colors
           </h3>
           <div className="space-y-3">
@@ -258,7 +253,7 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
               onChange={(c) => updateOption('stripInlineStyles', c)}
             />
             {!options.stripInlineStyles && (
-              <div className="ml-3 space-y-2.5 pt-2 border-t border-stone-200 dark:border-neutral-800">
+              <div className="ml-3 space-y-2.5 pt-2 border-t border-[#1F1B16]/8 dark:border-[#EFE9DE]/8">
                 <ToggleItem
                   label="Remove custom fonts"
                   description="Clears Arial, Times New Roman, etc."
@@ -287,22 +282,21 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
             )}
             <ToggleItem
               label="Remove hidden website tags"
-              description="Strips layout tags left by web pages"
+              description="Strips layout wrappers copied from sites"
               checked={options.stripClassesAndIds}
               onChange={(c) => updateOption('stripClassesAndIds', c)}
             />
           </div>
         </div>
 
-        {/* Spacing & cleanup */}
-        <div className="bg-[#FAF9F6] dark:bg-[#141416] rounded-xl p-4 border border-stone-200/80 dark:border-neutral-800">
-          <h3 className="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 mb-3">
+        <div className="bg-[#FDFBF7] dark:bg-[#1C1A18] rounded-xl p-4 border border-[#1F1B16]/8 dark:border-[#EFE9DE]/8">
+          <h3 className="text-[13px] font-medium text-[#1F1B16] dark:text-[#EFE9DE] mb-3">
             Spacing and cleanup
           </h3>
           <div className="space-y-3">
             <ToggleItem
               label="Fix curly quotation marks"
-              description="Converts curly quotes into standard quotes"
+              description="Turns smart quotes into standard quotes"
               checked={options.straightenQuotes}
               onChange={(c) => updateOption('straightenQuotes', c)}
             />
@@ -314,13 +308,13 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
             />
             <ToggleItem
               label="Fix sticky spaces"
-              description="Turns non-breaking spaces into normal spaces"
+              description="Turns sticky spaces into normal spaces"
               checked={options.normalizeNonBreakingSpaces}
               onChange={(c) => updateOption('normalizeNonBreakingSpaces', c)}
             />
             <ToggleItem
               label="Remove extra blank lines"
-              description="Keeps at most one empty line between paragraphs"
+              description="Keeps paragraphs tidy"
               checked={options.collapseBlankLines}
               onChange={(c) => updateOption('collapseBlankLines', c)}
             />
@@ -332,7 +326,7 @@ export const FilterControls: React.FC<FilterControlsProps> = ({
             />
             <ToggleItem
               label="Clean Microsoft Word clutter"
-              description="Removes hidden Office tags and wrappers"
+              description="Removes hidden Office tags"
               checked={options.stripWordDocsArtifacts}
               onChange={(c) => updateOption('stripWordDocsArtifacts', c)}
             />
@@ -359,10 +353,10 @@ const ToggleItem: React.FC<ToggleItemProps> = ({
   return (
     <label className="flex items-start justify-between gap-3 cursor-pointer group select-none">
       <div className="flex-1">
-        <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200 group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">
+        <span className="text-xs font-medium text-[#1F1B16] dark:text-[#EFE9DE]">
           {label}
         </span>
-        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug mt-0.5">
+        <p className="text-[11px] text-[#7B7266] dark:text-[#8A847A] leading-snug mt-0.5">
           {description}
         </p>
       </div>
@@ -377,11 +371,11 @@ const ToggleItem: React.FC<ToggleItemProps> = ({
           onChange(!checked);
         }}
         className={`w-8 h-4.5 rounded-full transition-colors relative shrink-0 p-0.5 mt-0.5 cursor-pointer ${
-          checked ? 'bg-indigo-700 dark:bg-indigo-500' : 'bg-stone-300 dark:bg-neutral-700'
+          checked ? 'bg-[#B84A27] dark:bg-[#E07A57]' : 'bg-[#1F1B16]/20 dark:bg-[#EFE9DE]/20'
         }`}
       >
         <div
-          className={`w-3.5 h-3.5 rounded-full transition-transform bg-white ${
+          className={`w-3.5 h-3.5 rounded-full transition-transform bg-white dark:bg-[#161513] ${
             checked ? 'translate-x-3.5' : 'translate-x-0'
           }`}
         />

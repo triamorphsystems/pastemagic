@@ -163,6 +163,21 @@ export function sanitizeContent(
  * Convert them to semantic strong/em/u/s if enabled.
  */
 function normalizeGoogleDocsSpans(root: HTMLElement, options: FilterOptions) {
+  // Unwrap Google Docs outer <b id="docs-internal-guid-..." style="font-weight:normal;"> wrappers
+  const boldWrappers = Array.from(root.querySelectorAll<HTMLElement>('b, strong'));
+  for (const b of boldWrappers) {
+    const style = b.getAttribute('style') || '';
+    const fw = b.style.fontWeight || '';
+    const isDocsWrapper =
+      (b.id && b.id.startsWith('docs-internal-guid-')) ||
+      fw === 'normal' ||
+      fw === '400' ||
+      /font-weight:\s*(normal|400)\b/i.test(style);
+    if (isDocsWrapper) {
+      unwrap(b);
+    }
+  }
+
   const spans = Array.from(root.querySelectorAll('span'));
   for (const span of spans) {
     const style = span.getAttribute('style') || '';

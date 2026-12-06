@@ -103,13 +103,13 @@ const notFoundHtml = `<!doctype html>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
-      body { font-family: system-ui, -apple-system, sans-serif; background: #F7F6F3; color: #18181B; margin: 0; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 1.5rem; }
-      .card { max-width: 460px; background: #fff; border: 1px solid #E6E4DF; border-radius: 16px; padding: 2rem; text-align: center; }
-      h1 { font-size: 1.25rem; margin: 0 0 0.5rem; font-weight: 600; }
-      p { font-size: 0.875rem; color: #52525B; line-height: 1.6; margin: 0 0 1.25rem; }
-      a.btn { display: inline-block; background: #3730A3; color: #fff; text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-size: 0.875rem; font-weight: 500; }
-      .links { margin-top: 1.25rem; font-size: 0.8rem; color: #71717A; }
-      .links a { color: #3730A3; text-decoration: none; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #F7F4EE; color: #1F1B16; margin: 0; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 1.5rem; }
+      .card { max-width: 460px; background: #FDFBF7; border: 1px solid rgba(31,27,22,0.1); border-radius: 16px; padding: 2rem; text-align: center; }
+      h1 { font-size: 1.25rem; margin: 0 0 0.5rem; font-weight: 500; }
+      p { font-size: 0.875rem; color: #5E554A; line-height: 1.6; margin: 0 0 1.25rem; }
+      a.btn { display: inline-block; background: #1F1B16; color: #FDFBF7; text-decoration: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-size: 0.875rem; font-weight: 500; }
+      .links { margin-top: 1.25rem; font-size: 0.8rem; color: #7B7266; }
+      .links a { color: #B84A27; text-decoration: none; }
     </style>
   </head>
   <body>

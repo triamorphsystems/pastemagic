@@ -5,6 +5,7 @@ import { sanitizeContent } from './utils/sanitizer';
 import { SAMPLES } from './utils/samples';
 import { copyRichText, copyPlainText, readClipboard } from './utils/clipboard';
 import { Navbar } from './components/Navbar';
+import { HeroSpecimen } from './components/HeroSpecimen';
 import { QuickOptionsBar } from './components/QuickOptionsBar';
 import { FilterControls } from './components/FilterControls';
 import { InputPane } from './components/InputPane';
@@ -34,7 +35,6 @@ function getInitialSampleHtml(path: RoutePath): string {
 }
 
 export const App: React.FC<AppProps> = ({ initialPath }) => {
-  // Route state (SSR-safe)
   const [currentPath, setCurrentPath] = useState<RoutePath>(() => {
     if (initialPath) return normalizePath(initialPath);
     if (typeof window !== 'undefined') return normalizePath(window.location.pathname);
@@ -66,12 +66,12 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
     }
   }, [darkMode]);
 
-  // Core filter options & preloaded input per page
   const [filterOptions, setFilterOptions] = useState<FilterOptions>(DEFAULT_FILTER_OPTIONS);
   const [showCustomFilters, setShowCustomFilters] = useState<boolean>(false);
   const [rawInput, setRawInput] = useState<string>(() => getInitialSampleHtml(currentPath));
 
-  // Browser back/forward & document metadata sync
+  const deskRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const handlePopState = () => {
       const next = normalizePath(window.location.pathname);
@@ -101,7 +101,6 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
     }
   }, []);
 
-  // History state (SSR-safe initialization, load on mount)
   const [history, setHistory] = useState<HistoryItem[]>([]);
 
   useEffect(() => {
@@ -113,12 +112,9 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
     }
   }, []);
 
-  // Modals & Drawers
   const [showStatsModal, setShowStatsModal] = useState<boolean>(false);
   const [showHistoryDrawer, setShowHistoryDrawer] = useState<boolean>(false);
   const [showShortcutsModal, setShowShortcutsModal] = useState<boolean>(false);
-
-  // Toast
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const showToast = useCallback((text: string, type: 'success' | 'error' | 'info' = 'info') => {
@@ -129,12 +125,10 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
     });
   }, []);
 
-  // Compute Sanitization result reactively
   const sanitized: SanitizerResult = useMemo(() => {
     return sanitizeContent(rawInput, filterOptions);
   }, [rawInput, filterOptions]);
 
-  // Save to history debounce
   useEffect(() => {
     if (!rawInput.trim() || !sanitized.cleanText.trim()) return;
 
@@ -173,6 +167,24 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
     if (sample) {
       setRawInput(sample.html);
       showToast('Example loaded', 'info');
+      deskRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
+
+  const handleHeroPaste = async () => {
+    try {
+      const clip = await readClipboard();
+      if (clip && (clip.html.trim() || clip.text.trim())) {
+        const content = clip.html.trim() ? clip.html : clip.text;
+        setRawInput(content);
+        showToast('Pasted and cleaned', 'info');
+        deskRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+      showToast('Your clipboard is empty — press Ctrl+V after copying text', 'info');
+    } catch {
+      deskRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast('Press Ctrl+V anywhere on this page to paste', 'info');
     }
   };
 
@@ -285,7 +297,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
           e.preventDefault();
           if (sanitized.cleanHtml.trim()) {
             await copyPlainText(sanitized.cleanHtml);
-            showToast('Copied code', 'info');
+            showToast('Copied clean HTML', 'info');
           }
         } else if (e.key.toLowerCase() === 't') {
           e.preventDefault();
@@ -305,7 +317,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
   }, [sanitized, rawInput, showToast]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F6F3] dark:bg-[#121213] text-zinc-900 dark:text-zinc-100 transition-colors font-sans antialiased">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#F7F4EE] dark:bg-[#161513] text-[#1F1B16] dark:text-[#EFE9DE] transition-colors font-sans antialiased">
       {/* Calm Header */}
       <Navbar
         darkMode={darkMode}
@@ -320,71 +332,107 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
       {/* Main Content */}
       <main
         aria-label="PasteMagic workspace"
-        className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-4"
+        className="flex-1 min-w-0 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8 pb-12 flex flex-col gap-6"
       >
-        {/* Clear human page title */}
-        <div className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-            {activePage.headline}
-          </h1>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-            {activePage.subtitle}
-          </p>
-        </div>
+        {/* Asymmetric Split Hero on Home; focused Editorial Title on sub-pages */}
+        {currentPath === '/' ? (
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-2 min-w-0">
+            <div className="lg:col-span-7 space-y-4 min-w-0">
+              <h1 className="font-display text-4xl sm:text-[46px] font-normal tracking-[-0.02em] leading-[1.08] text-[#1F1B16] dark:text-[#EFE9DE]">
+                {activePage.headline}
+              </h1>
+              <p className="text-[16px] text-[#5E554A] dark:text-[#AAA398] max-w-xl leading-relaxed">
+                {activePage.subtitle}
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={handleHeroPaste}
+                  className="px-4 py-2.5 rounded-lg text-[13px] font-medium bg-[#1F1B16] hover:bg-[#332D26] text-[#FDFBF7] dark:bg-[#EFE9DE] dark:text-[#161513] dark:hover:bg-white transition-colors cursor-pointer"
+                >
+                  Paste from clipboard
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleLoadSample('messy-article')}
+                  className="px-4 py-2.5 rounded-lg text-[13px] font-medium text-[#1F1B16] dark:text-[#EFE9DE] bg-[#EFE9DF] hover:bg-[#E5DDD0] dark:bg-[#262421] dark:hover:bg-[#302D29] border border-[#1F1B16]/10 dark:border-[#EFE9DE]/10 transition-colors cursor-pointer"
+                >
+                  Try an example
+                </button>
+              </div>
+            </div>
 
+            <div className="lg:col-span-5 hidden sm:block">
+              <HeroSpecimen />
+            </div>
+          </section>
+        ) : (
+          <section className="max-w-3xl space-y-2 pb-1">
+            <h1 className="font-display text-3xl sm:text-[40px] font-normal tracking-[-0.02em] leading-[1.1] text-[#1F1B16] dark:text-[#EFE9DE]">
+              {activePage.headline}
+            </h1>
+            <p className="text-[15px] text-[#5E554A] dark:text-[#AAA398] leading-relaxed">
+              {activePage.subtitle}
+            </p>
+          </section>
+        )}
+
+        {/* Unified Warm Paper Desk */}
         {activePage.showWorkspace && (
-          <>
-            <QuickOptionsBar
-              options={filterOptions}
-              onChange={handleCustomFilterChange}
-              onReset={handleResetFilters}
-              showAllRules={showCustomFilters}
-              onToggleAllRules={() => setShowCustomFilters((prev) => !prev)}
-            />
-
-            {showCustomFilters && (
-              <FilterControls
+          <div ref={deskRef} className="space-y-3 min-w-0">
+            <div className="min-w-0 rounded-2xl bg-[#FDFBF7] dark:bg-[#1C1A18] border border-[#1F1B16]/10 dark:border-[#EFE9DE]/10 shadow-[0_8px_28px_rgba(31,27,22,0.05)] dark:shadow-none overflow-hidden">
+              <QuickOptionsBar
                 options={filterOptions}
                 onChange={handleCustomFilterChange}
                 onReset={handleResetFilters}
+                showAllRules={showCustomFilters}
+                onToggleAllRules={() => setShowCustomFilters((prev) => !prev)}
               />
-            )}
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch flex-1">
-              <section aria-label="Original text" className="h-full">
-                <InputPane
-                  rawInput={rawInput}
-                  onInputChange={setRawInput}
-                  onClear={handleClear}
-                  onLoadSample={handleLoadSample}
-                  onShowToast={showToast}
+              {showCustomFilters && (
+                <FilterControls
+                  options={filterOptions}
+                  onChange={handleCustomFilterChange}
+                  onReset={handleResetFilters}
                 />
-              </section>
+              )}
 
-              <section aria-label="Cleaned text" className="h-full">
-                <OutputPane
-                  sanitized={sanitized}
-                  onShowToast={showToast}
-                  onOpenStats={() => setShowStatsModal(true)}
-                  defaultTab={activePage.defaultOutputTab || 'preview'}
-                />
-              </section>
+              <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#1F1B16]/8 dark:divide-[#EFE9DE]/8 items-stretch min-w-0">
+                <section aria-label="Original text" className="h-full min-w-0">
+                  <InputPane
+                    rawInput={rawInput}
+                    onInputChange={setRawInput}
+                    onClear={handleClear}
+                    onLoadSample={handleLoadSample}
+                    onShowToast={showToast}
+                  />
+                </section>
+
+                <section aria-label="Cleaned text" className="h-full min-w-0">
+                  <OutputPane
+                    sanitized={sanitized}
+                    onShowToast={showToast}
+                    onOpenStats={() => setShowStatsModal(true)}
+                    defaultTab={activePage.defaultOutputTab || 'preview'}
+                  />
+                </section>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400 px-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#7B7266] dark:text-[#8A847A] px-1">
               <span>Private by design — everything cleans directly in your browser.</span>
               <button
                 type="button"
                 onClick={() => setShowShortcutsModal(true)}
-                className="hover:text-zinc-900 dark:hover:text-zinc-200 underline underline-offset-2 cursor-pointer"
+                className="hover:text-[#1F1B16] dark:hover:text-[#EFE9DE] underline underline-offset-2 cursor-pointer"
               >
                 Keyboard shortcuts
               </button>
             </div>
-          </>
+          </div>
         )}
 
-        {/* Guides, FAQ & Links */}
+        {/* Editorial Guide, Comparison & Links */}
         <PageSections
           page={activePage}
           currentPath={currentPath}
@@ -392,8 +440,8 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
         />
       </main>
 
-      {/* Quiet Footer with Tria Morph Systems Owner Attribution */}
-      <footer className="border-t border-stone-200/80 dark:border-neutral-800/80 bg-[#F7F6F3] dark:bg-[#121213] py-5 px-4 sm:px-6 text-xs text-zinc-500 dark:text-zinc-400">
+      {/* Quiet Footer */}
+      <footer className="border-t border-[#1F1B16]/8 dark:border-[#EFE9DE]/8 bg-[#F7F4EE] dark:bg-[#161513] py-6 px-4 sm:px-6 text-xs text-[#7B7266] dark:text-[#8A847A]">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <p>
             Built &amp; owned by{' '}
@@ -401,7 +449,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
               href={OWNER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-zinc-800 dark:text-zinc-200 hover:text-indigo-700 dark:hover:text-indigo-400 underline underline-offset-2 transition-colors"
+              className="font-medium text-[#1F1B16] dark:text-[#EFE9DE] hover:text-[#B84A27] dark:hover:text-[#E07A57] underline underline-offset-2 transition-colors"
             >
               {OWNER_NAME}
             </a>
@@ -411,7 +459,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
               href={OWNER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+              className="hover:text-[#1F1B16] dark:hover:text-[#EFE9DE] transition-colors"
             >
               triamorphsystems.com
             </a>
@@ -422,7 +470,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
                 e.preventDefault();
                 handleNavigate('/faq');
               }}
-              className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+              className="hover:text-[#1F1B16] dark:hover:text-[#EFE9DE] transition-colors"
             >
               Help &amp; FAQ
             </a>
@@ -433,7 +481,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
                 e.preventDefault();
                 handleNavigate('/about');
               }}
-              className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+              className="hover:text-[#1F1B16] dark:hover:text-[#EFE9DE] transition-colors"
             >
               About
             </a>
@@ -442,7 +490,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+              className="hover:text-[#1F1B16] dark:hover:text-[#EFE9DE] transition-colors"
             >
               GitHub
             </a>

@@ -5,8 +5,8 @@ interface BrandLogoProps {
 }
 
 /**
- * Unified PasteMagic stationery mark: clean rounded sheet with folded corner & clean text lines.
- * Matches /favicon.svg and PWA icons identically.
+ * Unified PasteMagic stationery emblem: warm ink rounded square with crisp folded sheet & clean lines.
+ * Identical geometry to /favicon.svg and PWA icons.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({ className = 'w-8 h-8' }) => {
   return (
@@ -17,24 +17,33 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className = 'w-8 h-8' }) =
       className={className}
       aria-hidden="true"
     >
-      <rect width="36" height="36" rx="9" fill="#3730A3" />
+      <rect width="36" height="36" rx="9" fill="#1F1B16" className="dark:fill-[#EFE9DE]" />
       <path
         d="M12.5 9.5h7.5L24.5 14v12.5a1.5 1.5 0 0 1-1.5 1.5h-10.5a1.5 1.5 0 0 1-1.5-1.5V11a1.5 1.5 0 0 1 1.5-1.5Z"
-        stroke="#FFFFFF"
-        strokeWidth="1.75"
+        stroke="#FDFBF7"
+        className="dark:stroke-[#161513]"
+        strokeWidth="1.65"
         strokeLinejoin="round"
       />
       <path
         d="M20 9.5V14h4.5"
-        stroke="#FFFFFF"
-        strokeWidth="1.75"
+        stroke="#FDFBF7"
+        className="dark:stroke-[#161513]"
+        strokeWidth="1.65"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M14.5 18.5h7M14.5 22h4.5"
-        stroke="#FFFFFF"
-        strokeWidth="1.75"
+        d="M14.5 18.5h7"
+        stroke="#E07A57"
+        strokeWidth="1.85"
+        strokeLinecap="round"
+      />
+      <path
+        d="M14.5 22h4.5"
+        stroke="#FDFBF7"
+        className="dark:stroke-[#161513]"
+        strokeWidth="1.65"
         strokeLinecap="round"
       />
     </svg>

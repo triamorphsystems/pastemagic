@@ -31,6 +31,16 @@ describe('PasteMagic Sanitizer Engine', () => {
     expect(res.cleanHtml).not.toContain('font-family: Arial');
   });
 
+  it('unwraps Google Docs outer <b style="font-weight:normal"> without making normal text bold', () => {
+    const raw = `<b id="docs-internal-guid-123" style="font-weight:normal;"><p><span style="font-weight:400;">Plain sentence.</span> <span style="font-weight:700;">Real bold.</span></p></b>`;
+
+    const res = sanitizeContent(raw, DEFAULT_FILTER_OPTIONS);
+
+    expect(res.cleanHtml).not.toContain('<b');
+    expect(res.cleanHtml).toContain('Plain sentence.');
+    expect(res.cleanHtml).toContain('<strong>Real bold.</strong>');
+  });
+
   it('strips tracking query parameters from links while keeping the anchor text and clean URL', () => {
     const raw = `<p>Check out our <a href="https://example.com/pricing?utm_source=twitter&utm_medium=cpc&fbclid=12345&foo=bar">Pricing Page</a>.</p>`;
 

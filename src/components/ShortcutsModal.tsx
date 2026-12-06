@@ -11,7 +11,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ onClose }) => {
     { key: 'Ctrl+C / Cmd+C', desc: 'Copy clean formatted text back' },
     { key: 'Alt+M', desc: 'Copy as Markdown' },
     { key: 'Alt+T', desc: 'Copy as plain text' },
-    { key: 'Alt+C', desc: 'Clear both boxes' },
+    { key: 'Alt+C', desc: 'Clear both sides' },
     { key: 'Esc', desc: 'Close popups' },
   ];
 
@@ -22,16 +22,16 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ onClose }) => {
       aria-label="Keyboard shortcuts"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs"
     >
-      <div className="bg-white dark:bg-[#1A1A1C] border border-stone-200 dark:border-neutral-800 rounded-2xl max-w-sm w-full p-5 shadow-lg space-y-4">
+      <div className="bg-[#FDFBF7] dark:bg-[#1C1A18] border border-[#1F1B16]/12 dark:border-[#EFE9DE]/12 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
+          <h2 className="font-semibold text-[#1F1B16] dark:text-[#EFE9DE] text-sm">
             Keyboard shortcuts
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close shortcuts"
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-stone-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[#7B7266] hover:text-[#1F1B16] dark:hover:text-[#EFE9DE] hover:bg-[#EFE9DF] dark:hover:bg-[#262421] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
           </button>
@@ -41,10 +41,10 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ onClose }) => {
           {shortcuts.map((s, idx) => (
             <div
               key={idx}
-              className="flex items-center justify-between gap-3 py-2 border-b last:border-b-0 border-stone-100 dark:border-neutral-800 text-xs"
+              className="flex items-center justify-between gap-3 py-2 border-b last:border-b-0 border-[#1F1B16]/8 dark:border-[#EFE9DE]/8 text-xs"
             >
-              <span className="text-zinc-600 dark:text-zinc-300">{s.desc}</span>
-              <kbd className="px-2 py-1 rounded bg-stone-100 dark:bg-neutral-800 border border-stone-200 dark:border-neutral-700 font-mono text-[11px] text-zinc-700 dark:text-zinc-300 shrink-0">
+              <span className="text-[#5E554A] dark:text-[#AAA398]">{s.desc}</span>
+              <kbd className="px-2 py-1 rounded bg-[#EFE9DF] dark:bg-[#262421] border border-[#1F1B16]/10 dark:border-[#EFE9DE]/10 font-mono text-[11px] text-[#1F1B16] dark:text-[#EFE9DE] shrink-0">
                 {s.key}
               </kbd>
             </div>
@@ -54,7 +54,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          className="w-full py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white font-medium text-xs transition-colors cursor-pointer"
+          className="w-full py-2.5 rounded-lg bg-[#1F1B16] hover:bg-[#332D26] text-[#FDFBF7] dark:bg-[#EFE9DE] dark:text-[#161513] dark:hover:bg-white font-medium text-xs transition-colors cursor-pointer"
         >
           Close
         </button>

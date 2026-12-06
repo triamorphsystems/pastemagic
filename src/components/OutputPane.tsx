@@ -16,7 +16,7 @@ const COPY_LABELS: Record<TabType, string> = {
   preview: 'Copy clean text',
   text: 'Copy plain text',
   markdown: 'Copy Markdown',
-  html: 'Copy code',
+  html: 'Copy HTML',
 };
 
 export const OutputPane: React.FC<OutputPaneProps> = ({
@@ -49,7 +49,7 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
       message = 'Copied Markdown';
     } else if (activeTab === 'html') {
       ok = await copyPlainText(cleanHtml);
-      message = 'Copied clean code';
+      message = 'Copied clean HTML';
     } else {
       ok = await copyPlainText(cleanText);
       message = 'Copied plain text';
@@ -60,16 +60,15 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
       setTimeout(() => setCopied(false), 1800);
       onShowToast(message, 'info');
     } else {
-      onShowToast('Could not copy automatically — please try Ctrl+C', 'error');
+      onShowToast('Press Ctrl+C to copy', 'error');
     }
   };
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-[#1A1A1C] border border-stone-200 dark:border-neutral-800 rounded-2xl overflow-hidden transition-colors">
-      {/* Pane Header */}
-      <div className="px-4 py-3 border-b border-stone-100 dark:border-neutral-800/80 flex flex-wrap items-center justify-between gap-2">
-        {/* Human-friendly view tabs */}
-        <div role="tablist" aria-label="Output format" className="flex items-center gap-1">
+    <div className="flex flex-col h-full min-w-0 bg-[#FDFBF7] dark:bg-[#1C1A18] transition-colors">
+      {/* Clean sheet header */}
+      <div className="px-4 sm:px-5 py-3 border-b border-[#1F1B16]/8 dark:border-[#EFE9DE]/8 flex flex-wrap items-center justify-between gap-2">
+        <div role="tablist" aria-label="Output view" className="flex items-center gap-1">
           <button
             type="button"
             role="tab"
@@ -77,11 +76,11 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
             onClick={() => setActiveTab('preview')}
             className={`px-2.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
               activeTab === 'preview'
-                ? 'bg-stone-100 dark:bg-neutral-800 text-zinc-900 dark:text-zinc-100 font-medium'
-                : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200'
+                ? 'bg-[#EFE9DF] dark:bg-[#262421] text-[#1F1B16] dark:text-[#EFE9DE] font-medium'
+                : 'text-[#7B7266] hover:text-[#1F1B16] dark:text-[#8A847A] dark:hover:text-[#EFE9DE]'
             }`}
           >
-            Clean text
+            Clean page
           </button>
 
           <button
@@ -91,8 +90,8 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
             onClick={() => setActiveTab('text')}
             className={`px-2.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
               activeTab === 'text'
-                ? 'bg-stone-100 dark:bg-neutral-800 text-zinc-900 dark:text-zinc-100 font-medium'
-                : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200'
+                ? 'bg-[#EFE9DF] dark:bg-[#262421] text-[#1F1B16] dark:text-[#EFE9DE] font-medium'
+                : 'text-[#7B7266] hover:text-[#1F1B16] dark:text-[#8A847A] dark:hover:text-[#EFE9DE]'
             }`}
           >
             Plain text
@@ -105,8 +104,8 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
             onClick={() => setActiveTab('markdown')}
             className={`px-2.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
               activeTab === 'markdown'
-                ? 'bg-stone-100 dark:bg-neutral-800 text-zinc-900 dark:text-zinc-100 font-medium'
-                : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200'
+                ? 'bg-[#EFE9DF] dark:bg-[#262421] text-[#1F1B16] dark:text-[#EFE9DE] font-medium'
+                : 'text-[#7B7266] hover:text-[#1F1B16] dark:text-[#8A847A] dark:hover:text-[#EFE9DE]'
             }`}
           >
             Markdown
@@ -119,23 +118,23 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
             onClick={() => setActiveTab('html')}
             className={`px-2.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
               activeTab === 'html'
-                ? 'bg-stone-100 dark:bg-neutral-800 text-zinc-900 dark:text-zinc-100 font-medium'
-                : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200'
+                ? 'bg-[#EFE9DF] dark:bg-[#262421] text-[#1F1B16] dark:text-[#EFE9DE] font-medium'
+                : 'text-[#7B7266] hover:text-[#1F1B16] dark:text-[#8A847A] dark:hover:text-[#EFE9DE]'
             }`}
           >
-            Code
+            HTML
           </button>
         </div>
 
-        {/* Single Clear Copy Button */}
+        {/* Single Terracotta / Cream primary action */}
         <button
           type="button"
           disabled={!hasContent}
           onClick={handleCopyActive}
           className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
             hasContent
-              ? 'bg-indigo-700 hover:bg-indigo-800 text-white dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white'
-              : 'bg-stone-100 dark:bg-neutral-800 text-zinc-400 dark:text-zinc-500 cursor-not-allowed'
+              ? 'bg-[#B84A27] hover:bg-[#9F3E1F] text-white dark:bg-[#EFE9DE] dark:text-[#161513] dark:hover:bg-white'
+              : 'bg-[#EFE9DF] dark:bg-[#262421] text-[#7B7266] dark:text-[#8A847A] cursor-not-allowed'
           }`}
         >
           {copied ? (
@@ -152,12 +151,12 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
         </button>
       </div>
 
-      {/* Content View */}
-      <div className="flex-1 p-5 overflow-y-auto min-h-[360px] max-h-[540px]">
+      {/* Content view */}
+      <div className="flex-1 p-5 overflow-y-auto min-h-[340px] max-h-[520px]">
         {!hasContent ? (
           <div className="h-full flex flex-col items-center justify-center p-8 text-center select-none">
-            <p className="text-xs text-zinc-400 dark:text-zinc-500">
-              Your cleaned text will appear here
+            <p className="text-xs text-[#7B7266] dark:text-[#8A847A]">
+              Your cleaned text appears here
             </p>
           </div>
         ) : (
@@ -165,25 +164,25 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
             {activeTab === 'preview' && (
               <div
                 suppressHydrationWarning
-                className="sanitized-preview text-zinc-900 dark:text-zinc-100"
+                className="sanitized-preview text-[#1F1B16] dark:text-[#EFE9DE]"
                 dangerouslySetInnerHTML={{ __html: cleanHtml }}
               />
             )}
 
             {activeTab === 'text' && (
-              <pre className="font-sans text-sm text-zinc-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed">
+              <pre className="font-sans text-sm text-[#1F1B16] dark:text-[#EFE9DE] whitespace-pre-wrap leading-relaxed">
                 {cleanText}
               </pre>
             )}
 
             {activeTab === 'markdown' && (
-              <pre className="font-mono text-xs text-zinc-800 dark:text-zinc-200 bg-[#FAF9F6] dark:bg-[#141416] p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed border border-stone-200/80 dark:border-neutral-800">
+              <pre className="font-mono text-xs text-[#1F1B16] dark:text-[#EFE9DE] bg-[#F7F4EE] dark:bg-[#161513] p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed border border-[#1F1B16]/8 dark:border-[#EFE9DE]/8">
                 {cleanMarkdown}
               </pre>
             )}
 
             {activeTab === 'html' && (
-              <pre className="font-mono text-xs text-zinc-800 dark:text-zinc-200 bg-[#FAF9F6] dark:bg-[#141416] p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed border border-stone-200/80 dark:border-neutral-800">
+              <pre className="font-mono text-xs text-[#1F1B16] dark:text-[#EFE9DE] bg-[#F7F4EE] dark:bg-[#161513] p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed border border-[#1F1B16]/8 dark:border-[#EFE9DE]/8">
                 {cleanHtml}
               </pre>
             )}
@@ -191,20 +190,20 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
         )}
       </div>
 
-      {/* Calm Footer Summary */}
-      <div className="px-4 py-2.5 border-t border-stone-100 dark:border-neutral-800/80 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+      {/* Quiet footer summary */}
+      <div className="px-4 sm:px-5 py-2.5 border-t border-[#1F1B16]/8 dark:border-[#EFE9DE]/8 flex items-center justify-between text-xs text-[#7B7266] dark:text-[#8A847A]">
         {hasContent ? (
           <div className="flex items-center gap-2 tabular-nums">
             {stats.stylesStrippedCount > 0 ? (
               <span>{stats.stylesStrippedCount} messy styles removed</span>
             ) : (
-              <span>Clean and ready to paste</span>
+              <span>Clean and ready</span>
             )}
             <span aria-hidden="true">·</span>
             <button
               type="button"
               onClick={onOpenStats}
-              className="text-indigo-700 dark:text-indigo-400 hover:underline cursor-pointer"
+              className="text-[#B84A27] dark:text-[#E07A57] hover:underline cursor-pointer"
             >
               See details
             </button>
@@ -212,7 +211,7 @@ export const OutputPane: React.FC<OutputPaneProps> = ({
         ) : (
           <span>Ready for Word, Docs, Notion, or email</span>
         )}
-        <span>Copy with Ctrl+C</span>
+        <span>Ctrl+C to copy</span>
       </div>
     </div>
   );
